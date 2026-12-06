@@ -23,7 +23,6 @@
 
 ### Desktop
 
-- **Bspwm**: *Bspwm is a minimal, scriptable tiling window manager for X11 that uses binary space partitioning and relies on an external hotkey daemon for keyboard input. The script installs the Bspwm configuration from gh0stzk/dotfiles. The setup script is for Arch only, so for other distros, check the repo.*
 - **Dunst**: *Dunst is a lightweight, customizable notification daemon for Linux that shows minimal, unobtrusive desktop notifications. The script applies my pre-configured Dunst setup.*
 - **Dwm**: *Dwm is a dynamic tiling window manager for X11, known for being minimal, fast, and configurable by editing its source code. The script will apply my pre-configured dwm setup from my harilvfs/dwm repo and install all necessary dependencies to make the environment fully functional.*
 - **Picom**: *Picom is a lightweight compositor for X11 that adds window transparency, shadows, and animations. The script offers installation of my pre-configured Picom config and support for animated Picom from picom-ftlabs.*
