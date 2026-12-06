@@ -23,7 +23,7 @@ description = "Cross-platform browser developed by Google."
 description = "A lightweight, privacy-focused browser (currently in Beta)."
 
 [Ladybird-browser]
-description = "Truly independent web browser with its own engine. Nightly builds (pre-alpha)."
+description = "Truly independent web browser with its own engine. Nightly packages, AppImage, and Flatpak (pre-alpha)."
 
 [Librewolf]
 description = "A hardened fork of Firefox focused on privacy and security."
