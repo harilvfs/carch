@@ -53,7 +53,7 @@ install_simplescreenrecorder() {
                             print_message "$RED" "Failed to install dependencies."
                             rm -rf "$CACHE_DIR"
                             return
-                }
+                    }
 
                         print_message "$GREEN" "Enabling RPM Fusion repositories..."
                         sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-42.noarch.rpm \
@@ -61,7 +61,7 @@ install_simplescreenrecorder() {
                             print_message "$RED" "Failed to enable RPM Fusion."
                             rm -rf "$CACHE_DIR"
                             return
-                }
+                    }
 
                         print_message "$GREEN" "Installing FFmpeg and 32-bit libraries..."
                         sudo dnf install -y ffmpeg-devel --allowerasing
@@ -70,7 +70,7 @@ install_simplescreenrecorder() {
                             print_message "$RED" "Failed to install FFmpeg or i686 libraries."
                             rm -rf "$CACHE_DIR"
                             return
-                }
+                    }
 
                         print_message "$GREEN" "Cloning SimpleScreenRecorder (original repo)..."
                         git clone https://github.com/MaartenBaert/ssr "$CACHE_DIR" || {
