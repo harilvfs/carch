@@ -1,5 +1,50 @@
 [![carch](https://raw.githubusercontent.com/harilvfs/assets/refs/heads/main/carch/carch.jpg)](https://carch.chalisehari.com.np)
 
+## [6.2.0](https://github.com/harilvfs/carch/compare/v6.1.6...v6.2.0) - 2026-12-08
+
+
+### 🚀 Features
+
+
+- [c61bc91](https://github.com/harilvfs/carch/commit/c61bc9192764ab6a2b09fd19c4a8a7887dc63359)  *(browser)* Add install method menu to ladybird module by @harilvfs
+
+
+
+### 🚜 Refactor
+
+
+- [8a3fa1b](https://github.com/harilvfs/carch/commit/8a3fa1bee1a16be70bb2f78c002e276cfc50857a)  *(desktop)* Remove bspwm module (#822) by @harilvfs in [#822](https://github.com/harilvfs/carch/pull/822)
+
+
+
+### 🎨 Styling
+
+
+- [534ee06](https://github.com/harilvfs/carch/commit/534ee06c837da84ab250928228f86b89856eda29)  *(scripts)* Apply shfmt 3.15 formatting by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [efbfc48](https://github.com/harilvfs/carch/commit/efbfc48bc5ce718ffd9b41fde933ca8df303988e)  *(deps)* Update cargo.lock cargo deps versions by @harilvfs
+
+- [b1abfa5](https://github.com/harilvfs/carch/commit/b1abfa56883a0aeeee457d4778895f24725233f7)  *(deps)* Bump taiki-e/install-action from 2.90.4 to 2.90.7 (#815) by @dependabot[bot] in [#815](https://github.com/harilvfs/carch/pull/815)
+
+- [4dd7471](https://github.com/harilvfs/carch/commit/4dd7471106745167554781180e8d660e38d9e897)  *(deps)* Bump taiki-e/install-action from 2.90.7 to 2.90.11 (#821) by @dependabot[bot] in [#821](https://github.com/harilvfs/carch/pull/821)
+
+- [a0486be](https://github.com/harilvfs/carch/commit/a0486beaa4c2e6fdcce8dca65a5f69c45f8c0b31)  *(deps)* Update pin-project-lite to 0.2.19 by @harilvfs
+
+- [4ccc2ce](https://github.com/harilvfs/carch/commit/4ccc2ce43b355c55e2a37e83102ade3a66cfdacf)  *(deps)* Bump taiki-e/install-action from 2.90.11 to 2.90.14 (#824) by @dependabot[bot] in [#824](https://github.com/harilvfs/carch/pull/824)
+
+- [597c281](https://github.com/harilvfs/carch/commit/597c281b46d013d6424d5195362f6839cf5e4a08) Show dependency bumps in changelog by @harilvfs
+
+- [f06912e](https://github.com/harilvfs/carch/commit/f06912e73ae9c434aa610ed219907d03700309aa)  *(deps)* Bump crate-ci/typos from 1.52.2 to 1.53.0 (#823) by @dependabot[bot] in [#823](https://github.com/harilvfs/carch/pull/823)
+
+- [0cdfa13](https://github.com/harilvfs/carch/commit/0cdfa133a30420bd15354631c711616804e7c4f2)  *(deps)* Update serde_json to 1.0.157 by @harilvfs
+
+
+
 ## [6.1.6](https://github.com/harilvfs/carch/compare/v6.1.5...v6.1.6) - 2026-11-21
 
 
@@ -36,7 +81,27 @@
 ### ⚙️ Miscellaneous Tasks
 
 
+- [50cf8b1](https://github.com/harilvfs/carch/commit/50cf8b11d29c1217cdb357ace0e24adc11e430f5)  *(deps)* Bump libc from 0.2.190 to 0.2.191 (#800) by @dependabot[bot] in [#800](https://github.com/harilvfs/carch/pull/800)
+
+- [c5e3ba5](https://github.com/harilvfs/carch/commit/c5e3ba535ca8ef11ace9a343c4096388d42ef5a9)  *(deps)* Bump log from 0.4.34 to 0.4.35 (#802) by @dependabot[bot] in [#802](https://github.com/harilvfs/carch/pull/802)
+
+- [7e6d22e](https://github.com/harilvfs/carch/commit/7e6d22e1631572052bcdf7b001af8ce5a9a5ad61)  *(deps)* Bump peter-evans/create-pull-request from 8.1.1 to 8.1.2 (#804) by @dependabot[bot] in [#804](https://github.com/harilvfs/carch/pull/804)
+
+- [3c40ca1](https://github.com/harilvfs/carch/commit/3c40ca1f665032350c925ff71ea8d08a7b1be313)  *(deps)* Bump crate-ci/typos from 1.51.1 to 1.52.0 (#805) by @dependabot[bot] in [#805](https://github.com/harilvfs/carch/pull/805)
+
+- [796ddc2](https://github.com/harilvfs/carch/commit/796ddc2bf23ae8827be6976d8ba00992a09f11be)  *(deps)* Bump toml from 1.1.8+spec-1.1.0 to 1.2.1+spec-1.1.0 (#806) by @dependabot[bot] in [#806](https://github.com/harilvfs/carch/pull/806)
+
+- [9e883b2](https://github.com/harilvfs/carch/commit/9e883b208717654700c69a8f65c3ad2f400c6ebb)  *(deps)* Bump taiki-e/install-action from 2.87.27 to 2.90.2 (#807) by @dependabot[bot] in [#807](https://github.com/harilvfs/carch/pull/807)
+
+- [c76a705](https://github.com/harilvfs/carch/commit/c76a705172dad8753e2a743b15d9ed59b29cdeec)  *(deps)* Bump actions/setup-go from 5 to 7 (#746) by @dependabot[bot] in [#746](https://github.com/harilvfs/carch/pull/746)
+
 - [f40e9c1](https://github.com/harilvfs/carch/commit/f40e9c1b85391e67ae3be40f6df9a981df65679f)  *(shellfmt)* Use stable go toolchain for shfmt@latest by @harilvfs
+
+- [5d54b0a](https://github.com/harilvfs/carch/commit/5d54b0a652666ee7f50fe12dca56bdf093206d53)  *(deps)* Bump crate-ci/typos from 1.52.0 to 1.52.2 (#810) by @dependabot[bot] in [#810](https://github.com/harilvfs/carch/pull/810)
+
+- [bbac22a](https://github.com/harilvfs/carch/commit/bbac22a8d0a3c54639422010e8defcd28fb657e7)  *(deps)* Bump peter-evans/create-pull-request from 8.1.2 to 8.1.3 (#809) by @dependabot[bot] in [#809](https://github.com/harilvfs/carch/pull/809)
+
+- [68c4c04](https://github.com/harilvfs/carch/commit/68c4c0452ab0b712b419cc5df9442df7bc742b82)  *(deps)* Bump taiki-e/install-action from 2.90.2 to 2.90.4 (#808) by @dependabot[bot] in [#808](https://github.com/harilvfs/carch/pull/808)
 
 
 
@@ -67,6 +132,39 @@
 
 
 
+### ⚙️ Miscellaneous Tasks
+
+
+- [a801245](https://github.com/harilvfs/carch/commit/a8012451c490cb6af3218b9d91ce3cff858ba824)  *(deps)* Bump rustls version by @harilvfs
+
+- [1d19c7d](https://github.com/harilvfs/carch/commit/1d19c7dc10d952c98c6162b7adfa83efd6d028d4)  *(deps)* Bump taiki-e/install-action from 2.86.5 to 2.87.23 (#786) by @dependabot[bot] in [#786](https://github.com/harilvfs/carch/pull/786)
+
+- [cdf498b](https://github.com/harilvfs/carch/commit/cdf498b096f310744f6592c7197af5572fe1fd48)  *(deps)* Bump thiserror from 2.0.20 to 2.0.21 (#785) by @dependabot[bot] in [#785](https://github.com/harilvfs/carch/pull/785)
+
+- [383fce8](https://github.com/harilvfs/carch/commit/383fce8f428c6e388c1cb14addb20bbd3642e88e)  *(deps)* Bump crate-ci/typos from 1.49.0 to 1.50.3 (#783) by @dependabot[bot] in [#783](https://github.com/harilvfs/carch/pull/783)
+
+- [952de55](https://github.com/harilvfs/carch/commit/952de55b3d4ac4d61b6703e0c0e9eb1671387c7e)  *(deps)* Bump clap from 4.6.6 to 4.6.7 (#780) by @dependabot[bot] in [#780](https://github.com/harilvfs/carch/pull/780)
+
+- [492e1cd](https://github.com/harilvfs/carch/commit/492e1cd38539883f2588abd02a0ea123c4647f00)  *(deps)* Bump clap_complete from 4.6.9 to 4.6.11 (#779) by @dependabot[bot] in [#779](https://github.com/harilvfs/carch/pull/779)
+
+- [bd911ed](https://github.com/harilvfs/carch/commit/bd911ed7c708303b2457ac30bb7a9303ceda8446)  *(deps)* Bump toml from 1.1.4+spec-1.1.0 to 1.1.6+spec-1.1.0 (#777) by @dependabot[bot] in [#777](https://github.com/harilvfs/carch/pull/777)
+
+- [aab24f9](https://github.com/harilvfs/carch/commit/aab24f9d61898cb2eb2e73e262f36f2759be2836)  *(deps)* Bump dirs from 6.0.0 to 7.0.0 (#776) by @dependabot[bot] in [#776](https://github.com/harilvfs/carch/pull/776)
+
+- [32390b1](https://github.com/harilvfs/carch/commit/32390b17639ef7285ecd277ea531a4025fad04e3)  *(deps)* Bump rustls version by @harilvfs
+
+- [5908125](https://github.com/harilvfs/carch/commit/5908125eedacf2ed54b7610c3f7d5fcc706226b5)  *(deps)* Bump taiki-e/install-action from 2.87.23 to 2.87.27 (#787) by @dependabot[bot] in [#787](https://github.com/harilvfs/carch/pull/787)
+
+- [e9182a7](https://github.com/harilvfs/carch/commit/e9182a79d116d9903400ad2089779dae18d923b9)  *(deps)* Bump serde_json from 1.0.151 to 1.0.154 (#788) by @dependabot[bot] in [#788](https://github.com/harilvfs/carch/pull/788)
+
+- [d797f55](https://github.com/harilvfs/carch/commit/d797f558b8423d28c4cf3555a1de9f7d5af83b95)  *(deps)* Bump toml from 1.1.6+spec-1.1.0 to 1.1.8+spec-1.1.0 (#789) by @dependabot[bot] in [#789](https://github.com/harilvfs/carch/pull/789)
+
+- [e7985f5](https://github.com/harilvfs/carch/commit/e7985f57313986744a38276c879e371ed4821066)  *(deps)* Bump libc from 0.2.189 to 0.2.190 (#790) by @dependabot[bot] in [#790](https://github.com/harilvfs/carch/pull/790)
+
+- [3635d90](https://github.com/harilvfs/carch/commit/3635d90b2a1de6da123c37a149f120d4cc233781)  *(deps)* Bump crate-ci/typos from 1.50.3 to 1.51.1 (#791) by @dependabot[bot] in [#791](https://github.com/harilvfs/carch/pull/791)
+
+
+
 ## [6.1.2](https://github.com/harilvfs/carch/compare/v6.1.1...v6.1.2) - 2026-09-19
 
 
@@ -74,6 +172,19 @@
 
 
 - [110672c](https://github.com/harilvfs/carch/commit/110672c262e5ac3c416d88bc7a780370cc599371)  *(uad)* Use GitHub binary for UAD on all distros by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [437fb16](https://github.com/harilvfs/carch/commit/437fb164db316e3c4fe46ce4d7aa14f86d051caf)  *(deps)* Bump taiki-e/install-action from 2.85.6 to 2.86.1 (#767) by @dependabot[bot] in [#767](https://github.com/harilvfs/carch/pull/767)
+
+- [ed04a83](https://github.com/harilvfs/carch/commit/ed04a834baaa01f57863134ebfdc18105fef1c58)  *(deps)* Bump clap_mangen from 0.3.2 to 0.3.3 (#766) by @dependabot[bot] in [#766](https://github.com/harilvfs/carch/pull/766)
+
+- [675d2b3](https://github.com/harilvfs/carch/commit/675d2b39a4ee2fcf38bc39c550a210dc762ea2f3)  *(deps)* Bump taiki-e/install-action from 2.86.1 to 2.86.5 (#769) by @dependabot[bot] in [#769](https://github.com/harilvfs/carch/pull/769)
+
+- [34e6f93](https://github.com/harilvfs/carch/commit/34e6f930d138335e2d3418f36dd4669232caf7e5)  *(deps)* Bump log from 0.4.33 to 0.4.34 (#768) by @dependabot[bot] in [#768](https://github.com/harilvfs/carch/pull/768)
 
 
 
@@ -87,11 +198,52 @@
 
 
 
+### ⚙️ Miscellaneous Tasks
+
+
+- [b6fc513](https://github.com/harilvfs/carch/commit/b6fc51341b94c91f9ca3912bf40705c308d2652d)  *(deps)* Bump serde from 1.0.228 to 1.0.229 (#747) by @dependabot[bot] in [#747](https://github.com/harilvfs/carch/pull/747)
+
+- [9dff926](https://github.com/harilvfs/carch/commit/9dff92603bcdc182288e94d4750d64e09e16f186)  *(deps)* Bump anyhow from 1.0.103 to 1.0.104 (#748) by @dependabot[bot] in [#748](https://github.com/harilvfs/carch/pull/748)
+
+- [a79d8fb](https://github.com/harilvfs/carch/commit/a79d8fbe2b45e44c0ee564f4afd13ad96779b364)  *(deps)* Bump libc from 0.2.186 to 0.2.188 (#750) by @dependabot[bot] in [#750](https://github.com/harilvfs/carch/pull/750)
+
+- [8c7716c](https://github.com/harilvfs/carch/commit/8c7716c4d03a7c64a9f7444d3a33cf127bddba8a)  *(deps)* Bump clap from 4.6.2 to 4.6.3 (#751) by @dependabot[bot] in [#751](https://github.com/harilvfs/carch/pull/751)
+
+- [f1980c3](https://github.com/harilvfs/carch/commit/f1980c30adc049a41f72ba84db9b6f8dffbc8c45)  *(deps)* Bump thiserror from 2.0.18 to 2.0.19 (#749) by @dependabot[bot] in [#749](https://github.com/harilvfs/carch/pull/749)
+
+- [64b807f](https://github.com/harilvfs/carch/commit/64b807f2161850d539fef0360a0b9567dce2ca23)  *(deps)* Bump libc from 0.2.188 to 0.2.189 (#752) by @dependabot[bot] in [#752](https://github.com/harilvfs/carch/pull/752)
+
+- [817f515](https://github.com/harilvfs/carch/commit/817f51512c51ec475728f2aa9be954f32043f7c0)  *(deps)* Bump serde_json from 1.0.150 to 1.0.151 (#753) by @dependabot[bot] in [#753](https://github.com/harilvfs/carch/pull/753)
+
+- [5a262bd](https://github.com/harilvfs/carch/commit/5a262bdbf2abd8b5813c103562d8b07dd4d79d39)  *(deps)* Bump clap_complete from 4.6.7 to 4.6.8 (#754) by @dependabot[bot] in [#754](https://github.com/harilvfs/carch/pull/754)
+
+- [ca08952](https://github.com/harilvfs/carch/commit/ca08952cbaee1cc711831a4047b0259684822c0b)  *(deps)* Bump clap from 4.6.3 to 4.6.4 (#755) by @dependabot[bot] in [#755](https://github.com/harilvfs/carch/pull/755)
+
+- [9d03158](https://github.com/harilvfs/carch/commit/9d03158fd970b5c786a9b1dd546684f781050505)  *(deps)* Bump toml from 1.1.3+spec-1.1.0 to 1.1.4+spec-1.1.0 (#756) by @dependabot[bot] in [#756](https://github.com/harilvfs/carch/pull/756)
+
+- [9e2e41f](https://github.com/harilvfs/carch/commit/9e2e41fe1fe074053be54fe3f39ac424473fcccf)  *(deps)* Bump taiki-e/install-action from 2 to 2.85.6 (#757) by @dependabot[bot] in [#757](https://github.com/harilvfs/carch/pull/757)
+
+- [029bb7b](https://github.com/harilvfs/carch/commit/029bb7b4bc830ec2c326f910afa565154459f1aa)  *(deps)* Bump crate-ci/typos from 1.48.0 to 1.49.0 (#760) by @dependabot[bot] in [#760](https://github.com/harilvfs/carch/pull/760)
+
+- [6e39547](https://github.com/harilvfs/carch/commit/6e39547ba6f99bc2dfc9a817b91de8ca29c3d4ff)  *(deps)* Bump clap_complete from 4.6.8 to 4.6.9 (#759) by @dependabot[bot] in [#759](https://github.com/harilvfs/carch/pull/759)
+
+- [d1e8f2c](https://github.com/harilvfs/carch/commit/d1e8f2c4304b9cd4c81f13ef1f3c654f06eebb78)  *(deps)* Bump clap from 4.6.4 to 4.6.6 (#761) by @dependabot[bot] in [#761](https://github.com/harilvfs/carch/pull/761)
+
+- [6b4bb51](https://github.com/harilvfs/carch/commit/6b4bb5151d99820db0e0e3f2f04e45e1bac1555a)  *(deps)* Bump thiserror from 2.0.19 to 2.0.20 (#762) by @dependabot[bot] in [#762](https://github.com/harilvfs/carch/pull/762)
+
+- [33d795f](https://github.com/harilvfs/carch/commit/33d795f9e6291e32ab744c3f91bff84fb1e354ec)  *(deps)* Bump clap_mangen from 0.3.0 to 0.3.2 (#763) by @dependabot[bot] in [#763](https://github.com/harilvfs/carch/pull/763)
+
+
+
 ## [6.1.0](https://github.com/harilvfs/carch/compare/v6.0.0...v6.1.0) - 2026-07-16
 
 
 ### ⚙️ Miscellaneous Tasks
 
+
+- [c627072](https://github.com/harilvfs/carch/commit/c627072f359fc6de1175cebe0020958c47b6d3fb)  *(deps)* Bump crate-ci/typos from 1.47.2 to 1.48.0 (#742) by @dependabot[bot] in [#742](https://github.com/harilvfs/carch/pull/742)
+
+- [e818b79](https://github.com/harilvfs/carch/commit/e818b79cefe4b3e2a9b62a3b8bee44b9fe3bcc88)  *(deps)* Bump clap_complete to v4.6.7 by @harilvfs
 
 - [0e29e2a](https://github.com/harilvfs/carch/commit/0e29e2ac72d8bf53b092dff4161e6cf391c12185)  *(rust)* Remove past advisory of anyhow unsoundness by @harilvfs
 
@@ -136,6 +288,12 @@
 - [34d5040](https://github.com/harilvfs/carch/commit/34d5040928eb3d1a892fe62749bbc30a0c1dcc08)  *(typo)* Ignore nitch typo check by @harilvfs
 
 - [9fa9e52](https://github.com/harilvfs/carch/commit/9fa9e527241d8c4f7203898f393f57e92610f5b9)  *(docs)* Add new scripts entry by @harilvfs
+
+- [e567dc0](https://github.com/harilvfs/carch/commit/e567dc0ae0768962e4607caf223a4ea8d3751b04)  *(deps)* Bump actions/cache from 5 to 6 (#735) by @dependabot[bot] in [#735](https://github.com/harilvfs/carch/pull/735)
+
+- [b94964b](https://github.com/harilvfs/carch/commit/b94964b87862fa4ea69229b217492eec49e83b16)  *(deps)* Bump anyhow from 1.0.102 to 1.0.103 (#736) by @dependabot[bot] in [#736](https://github.com/harilvfs/carch/pull/736)
+
+- [50b264f](https://github.com/harilvfs/carch/commit/50b264f00f8408b6159a4f5a89c00192ca71a512)  *(deps)* Bump env_logger from 0.11.10 to 0.11.11 (#737) by @dependabot[bot] in [#737](https://github.com/harilvfs/carch/pull/737)
 
 - [7284e8b](https://github.com/harilvfs/carch/commit/7284e8bec380f3b8b6227527d7ada18944153fc0) Test sort-desc workflow by @harilvfs
 
@@ -196,6 +354,10 @@
 ### ⚙️ Miscellaneous Tasks
 
 
+- [e4b385d](https://github.com/harilvfs/carch/commit/e4b385dd3c46fb8fed61f5c9d5f7acc2aaa436c8)  *(deps)* Bump actions/checkout from 6 to 7 (#725) by @dependabot[bot] in [#725](https://github.com/harilvfs/carch/pull/725)
+
+- [22788c1](https://github.com/harilvfs/carch/commit/22788c137213c431e14a202f8441f36334cc680d)  *(deps)* Bump log from 0.4.32 to 0.4.33 (#727) by @dependabot[bot] in [#727](https://github.com/harilvfs/carch/pull/727)
+
 - [b25a951](https://github.com/harilvfs/carch/commit/b25a951a595724fe29d5cf8508ce5679dea255fa) Add repository metadate by @harilvfs
 
 - [e02ed4f](https://github.com/harilvfs/carch/commit/e02ed4f217b3b386625d293680e21eea23cf18aa)  *(man-pages)* Match the layout same as xtask by @harilvfs
@@ -221,6 +383,8 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+
+- [a67cc3b](https://github.com/harilvfs/carch/commit/a67cc3bfb6128af9b8dec9b42aee5772050c3540)  *(deps)* Bump ratatui to version 0.30.2 by @harilvfs
 
 - [66fc8ec](https://github.com/harilvfs/carch/commit/66fc8ec6be7c2a22544fb68166bb19095f30f818)  *(tape)* Fix instruction to match new carch updates by @harilvfs
 
@@ -309,6 +473,8 @@
 
 - [c8cc882](https://github.com/harilvfs/carch/commit/c8cc882aaceee5ce78d1a395f8f8a24c736b8727)  *(preview)* Short fix for root warning by @harilvfs
 
+- [7aabc8b](https://github.com/harilvfs/carch/commit/7aabc8bf1253f6a6a1abc7bd4e401ecfa0af6dfa)  *(deps)* Bump crate-ci/typos from 1.47.1 to 1.47.2 (#713) by @dependabot[bot] in [#713](https://github.com/harilvfs/carch/pull/713)
+
 - [f439197](https://github.com/harilvfs/carch/commit/f4391974ee86d7a2276239e7c1b3f359b62c7d2d)  *(script)* Use tmp dir for pkgbuild cloning by @harilvfs
 
 - [ec2fb29](https://github.com/harilvfs/carch/commit/ec2fb2955ff645378820057e21021e60ad3abdfb)  *(tui)* Only keep logs up to max 5 by @harilvfs
@@ -381,6 +547,10 @@
 ### ⚙️ Miscellaneous Tasks
 
 
+- [fbdcadd](https://github.com/harilvfs/carch/commit/fbdcadd991aaf2c5c3b9c73571b1388e1ef4e0a4)  *(deps)* Bump crate-ci/typos from 1.46.3 to 1.47.1 (#707) by @dependabot[bot] in [#707](https://github.com/harilvfs/carch/pull/707)
+
+- [f430241](https://github.com/harilvfs/carch/commit/f43024154c3e73a28c75d8217eee5d97a3b6461e)  *(deps)* Bump log from 0.4.30 to 0.4.31 (#708) by @dependabot[bot] in [#708](https://github.com/harilvfs/carch/pull/708)
+
 - [e20b3e2](https://github.com/harilvfs/carch/commit/e20b3e26d3f877982ce521a2c41814e2aa3da182)  *(cli)* Show log info after exit by @harilvfs
 
 - [a48a5e9](https://github.com/harilvfs/carch/commit/a48a5e90309b7d5ee3cb93c057ebd1c07d860331)  *(docs)* Switch install command to curl | sh by @harilvfs
@@ -402,9 +572,19 @@
 
 - [fc7bf5b](https://github.com/harilvfs/carch/commit/fc7bf5b1b797bfb2299d9c2e69331e047dd22c9a)  *(ci)* Remove type for workflow tigger by @harilvfs
 
+- [6b4024c](https://github.com/harilvfs/carch/commit/6b4024cb1646c96af57a64207ba3b2a3cf0cd1d9)  *(deps)* Bump softprops/action-gh-release from 2 to 3 (#694) by @dependabot[bot] in [#694](https://github.com/harilvfs/carch/pull/694)
+
+- [2fd6eae](https://github.com/harilvfs/carch/commit/2fd6eaefad19f7736274ddb40ce8182fe0eb6ebb)  *(deps)* Bump actions/setup-go from 5 to 6 (#682) by @dependabot[bot] in [#682](https://github.com/harilvfs/carch/pull/682)
+
+- [67d5e9d](https://github.com/harilvfs/carch/commit/67d5e9df36a21717baa35209ee97bb3ba079d515)  *(deps)* Bump actions/checkout from 4 to 6 (#685) by @dependabot[bot] in [#685](https://github.com/harilvfs/carch/pull/685)
+
 - [282a213](https://github.com/harilvfs/carch/commit/282a213c24020cc3421490a7de3ecf7fcf5d65c1)  *(script)* Remove direct distro detect for termux for all scripts by @harilvfs
 
 - [52a1b31](https://github.com/harilvfs/carch/commit/52a1b31a0d2164d260efdb1160e0bd902b898113)  *(ci)* Downgrade setup-go version by @harilvfs
+
+- [e117131](https://github.com/harilvfs/carch/commit/e11713185127d8066fc55be9e45e6e61ac36177d)  *(deps)* Bump log from 0.4.29 to 0.4.30 (#699) by @dependabot[bot] in [#699](https://github.com/harilvfs/carch/pull/699)
+
+- [1accb0f](https://github.com/harilvfs/carch/commit/1accb0fb24c85520c3e8a7adc387011ae0c321c2)  *(deps)* Bump crate-ci/typos from 1.46.2 to 1.46.3 (#700) by @dependabot[bot] in [#700](https://github.com/harilvfs/carch/pull/700)
 
 
 
@@ -436,7 +616,13 @@
 
 - [8454153](https://github.com/harilvfs/carch/commit/84541532161d1aa318d28fa71ab6e588b25049d1)  *(dwm)* Remove ft-lab-picom & use default picom by @harilvfs
 
+- [8c260b2](https://github.com/harilvfs/carch/commit/8c260b2cdc79c3fecd7e2bef9a512cbe52c996c7)  *(deps)* Bump crate-ci/typos from 1.46.0 to 1.46.1 (#683) by @dependabot[bot] in [#683](https://github.com/harilvfs/carch/pull/683)
+
+- [b313d13](https://github.com/harilvfs/carch/commit/b313d1314fa9e7e65980549326df3b3ccebb53ae)  *(deps)* Bump clap_complete from 4.6.3 to 4.6.5 (#684) by @dependabot[bot] in [#684](https://github.com/harilvfs/carch/pull/684)
+
 - [b336394](https://github.com/harilvfs/carch/commit/b33639448bddaa851ccdb6edf5c45af8deeb173b)  *(preview)* Decrease sleep time by @harilvfs
+
+- [bbc6134](https://github.com/harilvfs/carch/commit/bbc6134e5b67241996c6cab9879b4878337cb71e)  *(deps)* Use neovim only by @harilvfs
 
 - [b61d0ab](https://github.com/harilvfs/carch/commit/b61d0abf43415ecf9448819e473e9b5e47f59cd0)  *(docs)* Add termux-setup script description by @harilvfs
 
@@ -480,6 +666,8 @@
 
 - [fcec0ff](https://github.com/harilvfs/carch/commit/fcec0ffa19e42eb2dd168066e8dd0683c35922f3)  *(preview)* Decrease step time by @harilvfs
 
+- [39bf247](https://github.com/harilvfs/carch/commit/39bf2476c4f447ccabac9af7d00ae46cf25e1443)  *(deps)* Bump crate-ci/typos from 1.46.1 to 1.46.2 (#695) by @dependabot[bot] in [#695](https://github.com/harilvfs/carch/pull/695)
+
 - [8f1e660](https://github.com/harilvfs/carch/commit/8f1e660899caf7ec27bc475b3ce68d3d8de01f44)  *(ci)* Fix v prefix for tag by @harilvfs
 
 - [23fdfdd](https://github.com/harilvfs/carch/commit/23fdfdd9a4c276bcd271c6846a675d39991a024d)  *(ci)* Add fetch to grab latest repo changes by @harilvfs
@@ -503,11 +691,61 @@
 ### ⚙️ Miscellaneous Tasks
 
 
+- [4134f45](https://github.com/harilvfs/carch/commit/4134f45d842fcc324a0f01d0d4ad5022ac26ca71)  *(deps)* Bump crate-ci/typos from 1.43.5 to 1.44.0 (#654) by @dependabot[bot] in [#654](https://github.com/harilvfs/carch/pull/654)
+
+- [4557334](https://github.com/harilvfs/carch/commit/45573341120ef3c4219290221b2b1a915fe6c917)  *(deps)* Bump actions/upload-artifact from 6 to 7 (#656) by @dependabot[bot] in [#656](https://github.com/harilvfs/carch/pull/656)
+
 - [dac430d](https://github.com/harilvfs/carch/commit/dac430d92f4f4852815d6f3e2f28b4f561d32175) Cleanup pr template by @harilvfs
 
 - [dbf1a8a](https://github.com/harilvfs/carch/commit/dbf1a8a045d16308e871730f2c885cfb8753b6e6)  *(lints)* Fix some clippy shenanigans by @harilvfs
 
+- [de04570](https://github.com/harilvfs/carch/commit/de0457090fee03df3da014f6fe11f9e99258fa76)  *(deps)* Bump clap from 4.5.56 to 4.5.60 (#655) by @dependabot[bot] in [#655](https://github.com/harilvfs/carch/pull/655)
+
+- [9c539ff](https://github.com/harilvfs/carch/commit/9c539ffbab297fb336729fd5d5a9df0cbd90a86d)  *(deps)* Bump anyhow from 1.0.100 to 1.0.102 (#657) by @dependabot[bot] in [#657](https://github.com/harilvfs/carch/pull/657)
+
+- [5338214](https://github.com/harilvfs/carch/commit/5338214d03aca6e5ca4ceb042748d08421be7d5e)  *(deps)* Bump quinn-proto from 0.11.12 to 0.11.14 (#658) by @dependabot[bot] in [#658](https://github.com/harilvfs/carch/pull/658)
+
+- [5384441](https://github.com/harilvfs/carch/commit/53844414e83e25328932a1cf265e2563d0e020ca)  *(deps)* Bump tempfile from 3.24.0 to 3.27.0 (#661) by @dependabot[bot] in [#661](https://github.com/harilvfs/carch/pull/661)
+
+- [55d0c33](https://github.com/harilvfs/carch/commit/55d0c33b95def97fd98d0b4950c770412b6b691b)  *(deps)* Bump oneshot from 0.1.13 to 0.2.1 (#660) by @dependabot[bot] in [#660](https://github.com/harilvfs/carch/pull/660)
+
 - [c3fab5c](https://github.com/harilvfs/carch/commit/c3fab5c10d8de0b3d401f312c196ebf10376ee09)  *(dependabot)* Remove `go` package eco-system by @harilvfs
+
+- [dfce1e5](https://github.com/harilvfs/carch/commit/dfce1e5b9bd46dca1c3231ad31f0006e55643db8)  *(deps)* Bump clap from 4.5.60 to 4.6.0 (#663) by @dependabot[bot] in [#663](https://github.com/harilvfs/carch/pull/663)
+
+- [cc59071](https://github.com/harilvfs/carch/commit/cc59071b8d190e24b04f4e9474d513061cf9a739)  *(deps)* Bump toml from 1.0.1+spec-1.1.0 to 1.0.7+spec-1.1.0 (#662) by @dependabot[bot] in [#662](https://github.com/harilvfs/carch/pull/662)
+
+- [2d74ea7](https://github.com/harilvfs/carch/commit/2d74ea7613fde9de67c012b306dd51af5cd94691)  *(deps)* Bump rustls-webpki from 0.103.4 to 0.103.10 (#664) by @dependabot[bot] in [#664](https://github.com/harilvfs/carch/pull/664)
+
+- [637bc64](https://github.com/harilvfs/carch/commit/637bc6481aa750d152de50782fe8c67e672edece)  *(deps)* Bump toml from 1.0.7+spec-1.1.0 to 1.1.0+spec-1.1.0 (#665) by @dependabot[bot] in [#665](https://github.com/harilvfs/carch/pull/665)
+
+- [72a725b](https://github.com/harilvfs/carch/commit/72a725ba6144f5535e79c576eedff296cf2d1808)  *(deps)* Bump env_logger from 0.11.9 to 0.11.10 (#666) by @dependabot[bot] in [#666](https://github.com/harilvfs/carch/pull/666)
+
+- [31d97c0](https://github.com/harilvfs/carch/commit/31d97c04d2cf5d0b9fd6be148c798e1c5e00b040)  *(deps)* Bump clap_complete from 4.5.66 to 4.6.0 (#667) by @dependabot[bot] in [#667](https://github.com/harilvfs/carch/pull/667)
+
+- [e6b6715](https://github.com/harilvfs/carch/commit/e6b6715e79e443fb1125c530d13784bbf3d83a33)  *(deps)* Bump crate-ci/typos from 1.44.0 to 1.45.0 (#668) by @dependabot[bot] in [#668](https://github.com/harilvfs/carch/pull/668)
+
+- [0612cf1](https://github.com/harilvfs/carch/commit/0612cf1f6973ebeb5e5363e69628dc35a500f970)  *(deps)* Bump toml from 1.1.0+spec-1.1.0 to 1.1.2+spec-1.1.0 (#669) by @dependabot[bot] in [#669](https://github.com/harilvfs/carch/pull/669)
+
+- [2ee3025](https://github.com/harilvfs/carch/commit/2ee302538428c808ef3acc08c573a80ba7ecbbc2)  *(deps)* Bump rand from 0.9.1 to 0.9.4 (#670) by @dependabot[bot] in [#670](https://github.com/harilvfs/carch/pull/670)
+
+- [f7b014c](https://github.com/harilvfs/carch/commit/f7b014c4d8b232ad35a14fcc40c8993a72546d97)  *(deps)* Bump softprops/action-gh-release from 2 to 3 (#671) by @dependabot[bot] in [#671](https://github.com/harilvfs/carch/pull/671)
+
+- [14c3f64](https://github.com/harilvfs/carch/commit/14c3f6493ec94cd9c2ea059b0210eb4d26830776)  *(deps)* Bump peter-evans/create-pull-request from 8.1.0 to 8.1.1 (#672) by @dependabot[bot] in [#672](https://github.com/harilvfs/carch/pull/672)
+
+- [c851576](https://github.com/harilvfs/carch/commit/c8515761163121da8ce09ce4fe700d57eec9b01e)  *(deps)* Bump clap_complete from 4.6.0 to 4.6.2 (#673) by @dependabot[bot] in [#673](https://github.com/harilvfs/carch/pull/673)
+
+- [f5e5d66](https://github.com/harilvfs/carch/commit/f5e5d6661e124470a67dbacc6238912dead01ec1)  *(deps)* Bump crate-ci/typos from 1.45.0 to 1.45.1 (#674) by @dependabot[bot] in [#674](https://github.com/harilvfs/carch/pull/674)
+
+- [5483296](https://github.com/harilvfs/carch/commit/5483296cf920a1f608734aac3bcb351f65d0ea4b)  *(deps)* Bump rustls-webpki from 0.103.10 to 0.103.13 (#676) by @dependabot[bot] in [#676](https://github.com/harilvfs/carch/pull/676)
+
+- [a290af2](https://github.com/harilvfs/carch/commit/a290af285edc810462cc29f53877869a7c3eb512)  *(deps)* Bump clap from 4.6.0 to 4.6.1 (#675) by @dependabot[bot] in [#675](https://github.com/harilvfs/carch/pull/675)
+
+- [18a7e55](https://github.com/harilvfs/carch/commit/18a7e55a7b5eff996b821a0569d91f3e9d333303)  *(deps)* Bump crate-ci/typos from 1.45.1 to 1.45.2 (#677) by @dependabot[bot] in [#677](https://github.com/harilvfs/carch/pull/677)
+
+- [de8cf32](https://github.com/harilvfs/carch/commit/de8cf32ef1033d5cf24170c3ff3d421003ac8edf)  *(deps)* Bump clap_complete from 4.6.2 to 4.6.3 (#678) by @dependabot[bot] in [#678](https://github.com/harilvfs/carch/pull/678)
+
+- [f856e08](https://github.com/harilvfs/carch/commit/f856e0858b6f519a5c31880fe203c7d9117a4083)  *(deps)* Bump crate-ci/typos from 1.45.2 to 1.46.0 (#679) by @dependabot[bot] in [#679](https://github.com/harilvfs/carch/pull/679)
 
 - [fd93677](https://github.com/harilvfs/carch/commit/fd9367777796ad9a5c05363f626a2376fbf747c5)  *(shellfmt)* Use actions version to stable by @harilvfs
 
@@ -572,6 +810,84 @@
 ### ⚙️ Miscellaneous Tasks
 
 
+- [2e66d8d](https://github.com/harilvfs/carch/commit/2e66d8df6d090666c637a1dcf1a35343d673611b)  *(deps)* Bump crate-ci/typos from 1.37.2 to 1.38.1 (#596) by @dependabot[bot] in [#596](https://github.com/harilvfs/carch/pull/596)
+
+- [9c463f7](https://github.com/harilvfs/carch/commit/9c463f7c572daa917f43fc72564066e7e3318e57)  *(deps)* Bump toml from 0.9.7 to 0.9.8 (#595) by @dependabot[bot] in [#595](https://github.com/harilvfs/carch/pull/595)
+
+- [8030bf1](https://github.com/harilvfs/carch/commit/8030bf1cec1b0928ffecd5b06aaec1b4e9106b54)  *(deps)* Bump clap from 4.5.48 to 4.5.49 (#597) by @dependabot[bot] in [#597](https://github.com/harilvfs/carch/pull/597)
+
+- [b137dfc](https://github.com/harilvfs/carch/commit/b137dfc9976cd545b9d28e39b6f35f9bcf856ffe)  *(deps)* Bump reqwest from 0.12.23 to 0.12.24 (#598) by @dependabot[bot] in [#598](https://github.com/harilvfs/carch/pull/598)
+
+- [a84fe80](https://github.com/harilvfs/carch/commit/a84fe80ef98bc9d221da75f42f979f32a5c88078)  *(deps)* Bump clap_complete from 4.5.58 to 4.5.59 (#599) by @dependabot[bot] in [#599](https://github.com/harilvfs/carch/pull/599)
+
+- [739e268](https://github.com/harilvfs/carch/commit/739e268468086313dec031f51f4a37b53c6fd928)  *(deps)* Bump actions/upload-artifact from 4 to 5 (#600) by @dependabot[bot] in [#600](https://github.com/harilvfs/carch/pull/600)
+
+- [4cdc5ec](https://github.com/harilvfs/carch/commit/4cdc5ecb776d50b1edd5a94b54d0032d6b433076)  *(deps)* Bump clap from 4.5.49 to 4.5.50 (#601) by @dependabot[bot] in [#601](https://github.com/harilvfs/carch/pull/601)
+
+- [1f7202b](https://github.com/harilvfs/carch/commit/1f7202b34fd55f90dc179b2d7634d903ba45e79d)  *(deps)* Bump clap from 4.5.50 to 4.5.51 (#602) by @dependabot[bot] in [#602](https://github.com/harilvfs/carch/pull/602)
+
+- [f4bc8f0](https://github.com/harilvfs/carch/commit/f4bc8f0cd2fc83bc9c584c9492e1946d9e2e7eca)  *(deps)* Bump clap_complete from 4.5.59 to 4.5.60 (#603) by @dependabot[bot] in [#603](https://github.com/harilvfs/carch/pull/603)
+
+- [5c86174](https://github.com/harilvfs/carch/commit/5c86174739c7d214e09d27e3d04e860ea366d444)  *(deps)* Bump crate-ci/typos from 1.38.1 to 1.39.0 (#604) by @dependabot[bot] in [#604](https://github.com/harilvfs/carch/pull/604)
+
+- [effeb99](https://github.com/harilvfs/carch/commit/effeb9932924c1adec0c00cacc5a32a02ec4215c)  *(deps)* Bump actions/checkout from 5 to 6 (#606) by @dependabot[bot] in [#606](https://github.com/harilvfs/carch/pull/606)
+
+- [56bf1a4](https://github.com/harilvfs/carch/commit/56bf1a47ff1eac3aed92bcaa756f5d7cae93e460)  *(deps)* Bump peter-evans/create-pull-request from 7.0.8 to 7.0.9 (#607) by @dependabot[bot] in [#607](https://github.com/harilvfs/carch/pull/607)
+
+- [2dafce0](https://github.com/harilvfs/carch/commit/2dafce09d1a07f2d2a9ad850137dfe2920c272fb)  *(deps)* Bump clap_complete from 4.5.60 to 4.5.61 (#608) by @dependabot[bot] in [#608](https://github.com/harilvfs/carch/pull/608)
+
+- [f3fa51a](https://github.com/harilvfs/carch/commit/f3fa51af4aad9efcc31c31bacca854405a3bb7f9)  *(deps)* Bump crate-ci/typos from 1.39.0 to 1.40.0 (#610) by @dependabot[bot] in [#610](https://github.com/harilvfs/carch/pull/610)
+
+- [9ef6a6e](https://github.com/harilvfs/carch/commit/9ef6a6e87a7d744371a9f429d42d11fdf992f525)  *(deps)* Bump clap from 4.5.51 to 4.5.53 (#609) by @dependabot[bot] in [#609](https://github.com/harilvfs/carch/pull/609)
+
+- [a905012](https://github.com/harilvfs/carch/commit/a90501250d254312cb37d96583d66eda8b2e0531)  *(deps)* Bump log from 0.4.28 to 0.4.29 (#611) by @dependabot[bot] in [#611](https://github.com/harilvfs/carch/pull/611)
+
+- [230ba2d](https://github.com/harilvfs/carch/commit/230ba2d3143802786469108eddf88c6699dd5f70)  *(deps)* Bump peter-evans/create-pull-request from 7.0.9 to 7.0.11 (#612) by @dependabot[bot] in [#612](https://github.com/harilvfs/carch/pull/612)
+
+- [9778717](https://github.com/harilvfs/carch/commit/9778717875e90a8fd7e8fbd1725e3be585535418)  *(deps)* Bump actions/cache from 4 to 5 (#614) by @dependabot[bot] in [#614](https://github.com/harilvfs/carch/pull/614)
+
+- [0118998](https://github.com/harilvfs/carch/commit/01189981332b9ad1610a191f33d86105cf1e7b59)  *(deps)* Bump actions/upload-artifact from 5 to 6 (#615) by @dependabot[bot] in [#615](https://github.com/harilvfs/carch/pull/615)
+
+- [5d2ef68](https://github.com/harilvfs/carch/commit/5d2ef68db5534e030fb76d52649e29fa9fafc091)  *(deps)* Bump peter-evans/create-pull-request from 7.0.11 to 8.0.0 (#616) by @dependabot[bot] in [#616](https://github.com/harilvfs/carch/pull/616)
+
+- [991ab14](https://github.com/harilvfs/carch/commit/991ab1467dba1aeed47777ef36e09cd98161d79e)  *(deps)* Bump clap_complete from 4.5.61 to 4.5.62 (#617) by @dependabot[bot] in [#617](https://github.com/harilvfs/carch/pull/617)
+
+- [b6355b3](https://github.com/harilvfs/carch/commit/b6355b34c881221891ec1942baec7712ee003e46)  *(deps)* Bump toml from 0.9.8 to 0.9.10+spec-1.1.0 (#618) by @dependabot[bot] in [#618](https://github.com/harilvfs/carch/pull/618)
+
+- [71b06b1](https://github.com/harilvfs/carch/commit/71b06b14b00ff96ac77bcd1523b8bcbc61ef8c52)  *(deps)* Bump tempfile from 3.23.0 to 3.24.0 (#620) by @dependabot[bot] in [#620](https://github.com/harilvfs/carch/pull/620)
+
+- [6f0e353](https://github.com/harilvfs/carch/commit/6f0e35366a1f9bf904a0c0bea36c69ff8035aa8c)  *(deps)* Bump crate-ci/typos from 1.40.0 to 1.42.1 (#625) by @dependabot[bot] in [#625](https://github.com/harilvfs/carch/pull/625)
+
+- [c5d36f3](https://github.com/harilvfs/carch/commit/c5d36f3f43b819b2167a464041aaf572cf820031)  *(deps)* Bump reqwest from 0.12.24 to 0.12.28 (#622) by @dependabot[bot] in [#622](https://github.com/harilvfs/carch/pull/622)
+
+- [b0e009f](https://github.com/harilvfs/carch/commit/b0e009fbb02b53b698a3a0f1cdd275715a1041fd)  *(deps)* Bump thiserror from 2.0.17 to 2.0.18 (#627) by @dependabot[bot] in [#627](https://github.com/harilvfs/carch/pull/627)
+
+- [583db48](https://github.com/harilvfs/carch/commit/583db4855e4c8e0c63cfe67b4f223c0acdfa4e66)  *(deps)* Bump oneshot from 0.1.11 to 0.1.12 (#628) by @dependabot[bot] in [#628](https://github.com/harilvfs/carch/pull/628)
+
+- [0fd1d8f](https://github.com/harilvfs/carch/commit/0fd1d8f51fbd4519a4cdaaa5ceac51becd764b26)  *(deps)* Bump toml from 0.9.10+spec-1.1.0 to 0.9.11+spec-1.1.0 (#630) by @dependabot[bot] in [#630](https://github.com/harilvfs/carch/pull/630)
+
+- [625ea9c](https://github.com/harilvfs/carch/commit/625ea9cb4e5a8a2d47c82e59db3343438116d6c2)  *(deps)* Bump peter-evans/create-pull-request from 8.0.0 to 8.1.0 (#631) by @dependabot[bot] in [#631](https://github.com/harilvfs/carch/pull/631)
+
+- [44005cc](https://github.com/harilvfs/carch/commit/44005cc704540510a8abef62f0abd883e96ccd87)  *(deps)* Bump time from 0.3.41 to 0.3.47 (#636) by @dependabot[bot] in [#636](https://github.com/harilvfs/carch/pull/636)
+
+- [70740ea](https://github.com/harilvfs/carch/commit/70740eaf0ced5759fa6815d8795f9e35acaf4522)  *(deps)* Bump bytes from 1.10.1 to 1.11.1 (#635) by @dependabot[bot] in [#635](https://github.com/harilvfs/carch/pull/635)
+
+- [ce62dfa](https://github.com/harilvfs/carch/commit/ce62dfaf7635db4b0f510bf2863965abb7e9a6c2)  *(deps)* Bump crate-ci/typos from 1.42.1 to 1.43.3 (#637) by @dependabot[bot] in [#637](https://github.com/harilvfs/carch/pull/637)
+
+- [5a93818](https://github.com/harilvfs/carch/commit/5a938185aac2fa1a34d19f31f2333695d4050645)  *(deps)* Bump clap_complete from 4.5.62 to 4.5.65 (#634) by @dependabot[bot] in [#634](https://github.com/harilvfs/carch/pull/634)
+
+- [9e9f1ba](https://github.com/harilvfs/carch/commit/9e9f1ba759c3b0e3b28ee9c20a351e327594fa3c)  *(deps)* Bump clap from 4.5.53 to 4.5.56 (#632) by @dependabot[bot] in [#632](https://github.com/harilvfs/carch/pull/632)
+
+- [ade0c49](https://github.com/harilvfs/carch/commit/ade0c49ded688a1e0080c14b53d45ad7b0f9e9ce)  *(deps)* Bump tui-term from 0.2.0 to 0.3.1 (#629) by @dependabot[bot] in [#629](https://github.com/harilvfs/carch/pull/629)
+
+- [f2f5922](https://github.com/harilvfs/carch/commit/f2f592240e0f5ccbf5bdeb78f64815162a36c4dc)  *(deps)* Bump crate-ci/typos from 1.43.3 to 1.43.5 (#645) by @dependabot[bot] in [#645](https://github.com/harilvfs/carch/pull/645)
+
+- [0bc6213](https://github.com/harilvfs/carch/commit/0bc62137dd56a4d30d1a1b4dfb76087400bb124d)  *(deps)* Bump toml from 0.9.11+spec-1.1.0 to 1.0.1+spec-1.1.0 (#644) by @dependabot[bot] in [#644](https://github.com/harilvfs/carch/pull/644)
+
+- [2f32d85](https://github.com/harilvfs/carch/commit/2f32d85c5470d44aff56389c2b0ee90153c52ce8)  *(deps)* Bump clap_complete from 4.5.65 to 4.5.66 (#643) by @dependabot[bot] in [#643](https://github.com/harilvfs/carch/pull/643)
+
+- [f1f867b](https://github.com/harilvfs/carch/commit/f1f867b0b86520e2a20400b293c25566fdc81881)  *(deps)* Bump env_logger from 0.11.8 to 0.11.9 (#642) by @dependabot[bot] in [#642](https://github.com/harilvfs/carch/pull/642)
+
 - [35240e2](https://github.com/harilvfs/carch/commit/35240e298aaf1ed216e84d9c01aefbaf093bb4dc) Test release by @harilvfs
 
 - [f522b9b](https://github.com/harilvfs/carch/commit/f522b9b3805329822e2ed87d7228be439c3ee467) Use std for binary build by @harilvfs
@@ -608,6 +924,70 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+
+- [53fcfed](https://github.com/harilvfs/carch/commit/53fcfeda5fd0e98818e41b412382aebc6025e011)  *(deps)* Bump clap_complete from 4.5.55 to 4.5.56 (#561) by @dependabot[bot] in [#561](https://github.com/harilvfs/carch/pull/561)
+
+- [aedc481](https://github.com/harilvfs/carch/commit/aedc481b28967970288ec57d70c5399e0dcfe0c6)  *(deps)* Bump clap from 4.5.42 to 4.5.43 (#562) by @dependabot[bot] in [#562](https://github.com/harilvfs/carch/pull/562)
+
+- [d8774e1](https://github.com/harilvfs/carch/commit/d8774e174bb48844abba67de9961f14f17f9b049)  *(deps)* Bump toml from 0.9.4 to 0.9.5 (#563) by @dependabot[bot] in [#563](https://github.com/harilvfs/carch/pull/563)
+
+- [b0216d6](https://github.com/harilvfs/carch/commit/b0216d64f1293f0575ee95fb581acd94800f6854)  *(deps)* Bump actions/checkout from 4 to 5 (#564) by @dependabot[bot] in [#564](https://github.com/harilvfs/carch/pull/564)
+
+- [f4d1d17](https://github.com/harilvfs/carch/commit/f4d1d17b250aba9613f5b1ce717fca8b26047528)  *(deps)* Bump crate-ci/typos from 1.34.0 to 1.35.3 (#565) by @dependabot[bot] in [#565](https://github.com/harilvfs/carch/pull/565)
+
+- [b5c1921](https://github.com/harilvfs/carch/commit/b5c1921dd0e528d536e7addaecae6ed1e74e58ae)  *(deps)* Bump slab from 0.4.10 to 0.4.11 (#566) by @dependabot[bot] in [#566](https://github.com/harilvfs/carch/pull/566)
+
+- [8cf945b](https://github.com/harilvfs/carch/commit/8cf945b6c90b7507aabd6aac824c30d50ed5be9e)  *(deps)* Bump anyhow from 1.0.98 to 1.0.99 (#567) by @dependabot[bot] in [#567](https://github.com/harilvfs/carch/pull/567)
+
+- [2f21365](https://github.com/harilvfs/carch/commit/2f213659004ca403090a40fc478f7376877933de)  *(deps)* Bump clap from 4.5.43 to 4.5.45 (#568) by @dependabot[bot] in [#568](https://github.com/harilvfs/carch/pull/568)
+
+- [7047f4b](https://github.com/harilvfs/carch/commit/7047f4b9f516599d6105e21a9d80a390a25fe9e2)  *(deps)* Bump reqwest from 0.12.22 to 0.12.23 (#569) by @dependabot[bot] in [#569](https://github.com/harilvfs/carch/pull/569)
+
+- [224c84b](https://github.com/harilvfs/carch/commit/224c84b95675e3f586648ffb39bbb570d08fbe9c)  *(deps)* Bump clap_complete from 4.5.56 to 4.5.57 (#570) by @dependabot[bot] in [#570](https://github.com/harilvfs/carch/pull/570)
+
+- [e8d014f](https://github.com/harilvfs/carch/commit/e8d014f3bc5710a267015e6c69a282c1b7caabd4)  *(deps)* Bump thiserror from 2.0.12 to 2.0.15 (#571) by @dependabot[bot] in [#571](https://github.com/harilvfs/carch/pull/571)
+
+- [c06a36c](https://github.com/harilvfs/carch/commit/c06a36cd870c1ad2a0d0fbbc27707505e186256c)  *(deps)* Bump crate-ci/typos from 1.35.3 to 1.35.4 (#572) by @dependabot[bot] in [#572](https://github.com/harilvfs/carch/pull/572)
+
+- [8bad9a0](https://github.com/harilvfs/carch/commit/8bad9a0bd951967a670847561e8990d0f4827e39)  *(deps)* Bump thiserror from 2.0.15 to 2.0.16 (#573) by @dependabot[bot] in [#573](https://github.com/harilvfs/carch/pull/573)
+
+- [7335dd4](https://github.com/harilvfs/carch/commit/7335dd4bd18fd7bdd928d6624aebe0f80a457e40)  *(deps)* Bump crate-ci/typos from 1.35.4 to 1.35.5 (#574) by @dependabot[bot] in [#574](https://github.com/harilvfs/carch/pull/574)
+
+- [b250d44](https://github.com/harilvfs/carch/commit/b250d4446a30fae3cc8f3365dd90dc4f5da1f17b)  *(deps)* Bump tempfile from 3.20.0 to 3.21.0 (#575) by @dependabot[bot] in [#575](https://github.com/harilvfs/carch/pull/575)
+
+- [19e3b61](https://github.com/harilvfs/carch/commit/19e3b612a8a53773a1e1748138958cfbbb9be7ff)  *(deps)* Bump log from 0.4.27 to 0.4.28 (#576) by @dependabot[bot] in [#576](https://github.com/harilvfs/carch/pull/576)
+
+- [06b9042](https://github.com/harilvfs/carch/commit/06b90426d3a5ccfb865c2b8dd1fb58c3555e961c)  *(deps)* Bump actions/setup-go from 5 to 6 (#577) by @dependabot[bot] in [#577](https://github.com/harilvfs/carch/pull/577)
+
+- [26d6100](https://github.com/harilvfs/carch/commit/26d6100b4362868fa365893c48e9d4963e7d91cf)  *(deps)* Bump crate-ci/typos from 1.35.5 to 1.36.2 (#579) by @dependabot[bot] in [#579](https://github.com/harilvfs/carch/pull/579)
+
+- [6809216](https://github.com/harilvfs/carch/commit/680921653b5961972b1bafb00636aeeb417bdfb3)  *(deps)* Bump clap from 4.5.45 to 4.5.47 (#578) by @dependabot[bot] in [#578](https://github.com/harilvfs/carch/pull/578)
+
+- [73ce54e](https://github.com/harilvfs/carch/commit/73ce54e42eb5e04a12ac386bef3904eebb16542a)  *(deps)* Bump serde from 1.0.219 to 1.0.223 (#580) by @dependabot[bot] in [#580](https://github.com/harilvfs/carch/pull/580)
+
+- [a384486](https://github.com/harilvfs/carch/commit/a3844867dbad333b499f30ed446472e674f19337)  *(deps)* Bump tempfile from 3.21.0 to 3.22.0 (#581) by @dependabot[bot] in [#581](https://github.com/harilvfs/carch/pull/581)
+
+- [896c76a](https://github.com/harilvfs/carch/commit/896c76afd35014359dbd49d007b87e8489edcd33)  *(deps)* Bump anyhow from 1.0.99 to 1.0.100 (#582) by @dependabot[bot] in [#582](https://github.com/harilvfs/carch/pull/582)
+
+- [39160b8](https://github.com/harilvfs/carch/commit/39160b8df7eb84bf0e3b20159575e4bd255d30b5)  *(deps)* Bump serde from 1.0.223 to 1.0.226 (#583) by @dependabot[bot] in [#583](https://github.com/harilvfs/carch/pull/583)
+
+- [a6f47c9](https://github.com/harilvfs/carch/commit/a6f47c90f3e1a8d418ba312d146cbfb56948610c)  *(deps)* Bump clap from 4.5.47 to 4.5.48 (#584) by @dependabot[bot] in [#584](https://github.com/harilvfs/carch/pull/584)
+
+- [19552ed](https://github.com/harilvfs/carch/commit/19552eda0435c7a6db96cbe03cb43de9f5cc1fcb)  *(deps)* Bump clap_complete from 4.5.57 to 4.5.58 (#585) by @dependabot[bot] in [#585](https://github.com/harilvfs/carch/pull/585)
+
+- [dea2d4f](https://github.com/harilvfs/carch/commit/dea2d4fc99b417ba7ce556f51087e50ce541451f)  *(deps)* Bump toml from 0.9.5 to 0.9.7 (#586) by @dependabot[bot] in [#586](https://github.com/harilvfs/carch/pull/586)
+
+- [f93a5f3](https://github.com/harilvfs/carch/commit/f93a5f38dda3000b1411a1ea8e28665b0875d4e4)  *(deps)* Bump syntect from 5.2.0 to 5.3.0 (#587) by @dependabot[bot] in [#587](https://github.com/harilvfs/carch/pull/587)
+
+- [a9b54be](https://github.com/harilvfs/carch/commit/a9b54be08cbc3fa9fc99e47a00b617c3b5d167c3)  *(deps)* Bump serde from 1.0.226 to 1.0.228 (#588) by @dependabot[bot] in [#588](https://github.com/harilvfs/carch/pull/588)
+
+- [d9177e5](https://github.com/harilvfs/carch/commit/d9177e5d560918cfffe460e48a798ef9965ecbb8)  *(deps)* Bump thiserror from 2.0.16 to 2.0.17 (#589) by @dependabot[bot] in [#589](https://github.com/harilvfs/carch/pull/589)
+
+- [57aebc3](https://github.com/harilvfs/carch/commit/57aebc31b934d899b4841f192f7a1155dfc123cf)  *(deps)* Bump crate-ci/typos from 1.36.2 to 1.36.3 (#590) by @dependabot[bot] in [#590](https://github.com/harilvfs/carch/pull/590)
+
+- [33b2b47](https://github.com/harilvfs/carch/commit/33b2b47abd43cfe78f83fc68944b88a2f91cacc5)  *(deps)* Bump tempfile from 3.22.0 to 3.23.0 (#591) by @dependabot[bot] in [#591](https://github.com/harilvfs/carch/pull/591)
+
+- [161953d](https://github.com/harilvfs/carch/commit/161953d6d9bd5eb4118b45a88479736f13cfc620)  *(deps)* Bump crate-ci/typos from 1.36.3 to 1.37.2 (#592) by @dependabot[bot] in [#592](https://github.com/harilvfs/carch/pull/592)
 
 - [fc4c99a](https://github.com/harilvfs/carch/commit/fc4c99aec9d27b9517bfa7fe3de8255af1235967)  *(lint)* Correct formatting with shfmt by @harilvfs
 
@@ -780,6 +1160,10 @@
 
 - [5164ef5](https://github.com/harilvfs/carch/commit/5164ef558efa1595e5e8b17b2cc8442bf2190c73)  *(crate)* Define workspace by @harilvfs
 
+- [3eff2f3](https://github.com/harilvfs/carch/commit/3eff2f33b35feb5ccc3d582a9e46f3497640d9f2)  *(deps)* Remove unused tempfile crate by @harilvfs
+
+- [bb71e76](https://github.com/harilvfs/carch/commit/bb71e7617991fc005982f0f80c355e55a08b17a0)  *(deps)* Add missing workspace changes by @harilvfs
+
 - [186b908](https://github.com/harilvfs/carch/commit/186b908ef529b0664abaa5ae82030b7d996020d6) Add autologin tty script description by @harilvfs
 
 - [95a4943](https://github.com/harilvfs/carch/commit/95a49437b33d56ca08020cd03cb7e316800ec436) Remove old packages description by @harilvfs
@@ -789,6 +1173,10 @@
 - [d0aa6e0](https://github.com/harilvfs/carch/commit/d0aa6e0a0429b43ab40729fb44d1d3855f52785a)  *(script)* Correct neovim options by @harilvfs
 
 - [df0004c](https://github.com/harilvfs/carch/commit/df0004cf95806729c8fccb41d2e21527e9284c5c)  *(release)* Strip version from commit message by @harilvfs
+
+- [ec309e2](https://github.com/harilvfs/carch/commit/ec309e2b1be563609dce8329e6e5c85bce52916e)  *(deps)* Bump clap from 4.5.41 to 4.5.42 (#551) by @dependabot[bot] in [#551](https://github.com/harilvfs/carch/pull/551)
+
+- [b870524](https://github.com/harilvfs/carch/commit/b870524d0c8ecb33f0ae607d2059d073f0ebfd74)  *(deps)* Bump toml from 0.9.2 to 0.9.4 (#550) by @dependabot[bot] in [#550](https://github.com/harilvfs/carch/pull/550)
 
 - [bb4922f](https://github.com/harilvfs/carch/commit/bb4922fbb99261b028e7e9fbf9015ed172699ba4)  *(man)* Update dev version command by @harilvfs
 
@@ -853,6 +1241,8 @@
 - [90fd926](https://github.com/harilvfs/carch/commit/90fd9269c54d873702126c1d792008947f2dc651)  *(release)* Add pre-release workflow by @harilvfs
 
 - [6de2e51](https://github.com/harilvfs/carch/commit/6de2e5192436d8af4e240ac3581caba131ce5bc2) Remove bacon (#543) by @nissxnix in [#543](https://github.com/harilvfs/carch/pull/543)
+
+- [8439e74](https://github.com/harilvfs/carch/commit/8439e74fdd777f393dc7043454a02d2bf2fd15af)  *(deps)* Remove unused crates by @harilvfs
 
 - [ba5f20a](https://github.com/harilvfs/carch/commit/ba5f20aef33143d69d099e8d12e3c23b52df5a51) Update logs commands on manpage by @harilvfs
 
@@ -941,6 +1331,10 @@
 
 
 - [94c8558](https://github.com/harilvfs/carch/commit/94c8558d13bec46df8a93052cec446fa3f91bff3) Remove shell style checker by @harilvfs
+
+- [d49f853](https://github.com/harilvfs/carch/commit/d49f85384f5283c9565f437e66daf58cd97ba6a2)  *(deps)* Remove unused crates by @harilvfs
+
+- [f29e553](https://github.com/harilvfs/carch/commit/f29e553f187910434cc96c2b700440bc19b75614)  *(deps)* Remove unused serde_json crate by @harilvfs
 
 - [a0c76d5](https://github.com/harilvfs/carch/commit/a0c76d5d7c7b38533278bd96b5ddf300a0f7dc62)  *(install)* Correct typo by @harilvfs
 
@@ -1052,6 +1446,12 @@
 - [e9a59b5](https://github.com/harilvfs/carch/commit/e9a59b598fd7e5e4eca6a31c0b68fb41c0cd3327) Switch to taiki-e/install-action by @harilvfs
 
 - [ff170b2](https://github.com/harilvfs/carch/commit/ff170b2afc74eaeca9efcaacf2b7cea76c69dd88)  *(commands)* Add missing commands entry by @harilvfs
+
+- [fa80d92](https://github.com/harilvfs/carch/commit/fa80d92a6375f364293b5bcc0e9128026a24c3e0)  *(deps)* Bump sysinfo from 0.36.0 to 0.36.1 (#531) by @dependabot[bot] in [#531](https://github.com/harilvfs/carch/pull/531)
+
+- [aedfa07](https://github.com/harilvfs/carch/commit/aedfa077d8666cfdd8270af635b9691705d656f2)  *(deps)* Bump serde_json from 1.0.140 to 1.0.141 (#532) by @dependabot[bot] in [#532](https://github.com/harilvfs/carch/pull/532)
+
+- [cbe2b24](https://github.com/harilvfs/carch/commit/cbe2b2403fd2db62925180970ad94fcbe8bca58f)  *(deps)* Bump version by @harilvfs
 
 - [8c1879f](https://github.com/harilvfs/carch/commit/8c1879fc7914db8f39109fe5418584dc12efc019)  *(preview)* Update tape adapting the tui changes by @harilvfs
 
@@ -1240,6 +1640,10 @@
 
 - [fe636ef](https://github.com/harilvfs/carch/commit/fe636ef48e76c2a7768ca37f9df722608bceaf69)  *(preview)* Update tape adapting new tui design by @harilvfs
 
+- [fa3b61d](https://github.com/harilvfs/carch/commit/fa3b61d5ff994e1d80bcd902c7c7c04c213a707c)  *(deps)* Ignore yaml_rust in deny check by @harilvfs
+
+- [be2887a](https://github.com/harilvfs/carch/commit/be2887aaabcb446c976673449e43bb0aa15b35da)  *(deps)* Bump crate-ci/typos from 1.33.1 to 1.34.0 (#516) by @dependabot[bot]
+
 
 
 ## [5.1.7](https://github.com/harilvfs/carch/compare/v5.1.6...v5.1.7) - 2025-07-02
@@ -1326,6 +1730,8 @@
 
 - [6bee2f0](https://github.com/harilvfs/carch/commit/6bee2f078027359b43336e582830022199b3eb48)  *(lint)* Fix fmt by @harilvfs
 
+- [757e70f](https://github.com/harilvfs/carch/commit/757e70f2f0a7fae7f6b2c4ef8ebae0d2d1f21f81)  *(deps)* Add gnome-calculator ( swaywm ) by @harilvfs
+
 
 
 ## [5.1.4](https://github.com/harilvfs/carch/compare/v5.1.3...v5.1.4) - 2025-06-16
@@ -1375,6 +1781,8 @@
 
 - [3d4cbe7](https://github.com/harilvfs/carch/commit/3d4cbe749a3c0f2bc0bacf678b6075f1f4e2f43e) Adding dependabot by @harilvfs
 
+- [795349c](https://github.com/harilvfs/carch/commit/795349cc707a3df54a163a4ff673697821433cb8)  *(deps)* Bump crate-ci/typos from 1.32.0 to 1.33.1 (#498) by @dependabot[bot]
+
 - [e89ffeb](https://github.com/harilvfs/carch/commit/e89ffeb618c8e0a8f026cb0b2e8ba14b44912eea) Update project description by @harilvfs
 
 - [04ffc79](https://github.com/harilvfs/carch/commit/04ffc796b65d3d1499cb0fc5629b08e7adcaf78d)  *(release)* Add carch installer binary build by @harilvfs
@@ -1384,6 +1792,8 @@
 - [6df96cf](https://github.com/harilvfs/carch/commit/6df96cf6fa5c34f6b4c9c63ae8a9d9d9c7eb571d) Add Dependabot configuration for Go module by @harilvfs
 
 - [1fdd160](https://github.com/harilvfs/carch/commit/1fdd160c91ffc295896b2db06822750c80e79f06) Add editorconfig settings for Go files by @harilvfs
+
+- [b335ee0](https://github.com/harilvfs/carch/commit/b335ee08a17c3d5139fc1f05c083bdd496981a72)  *(deps)* Bump golangci/golangci-lint-action from 6 to 8 (#501) by @dependabot[bot]
 
 - [44c8aae](https://github.com/harilvfs/carch/commit/44c8aae92c23435422bbccbc6278ddc072c8ba1e)  *(config)* Remove . from desktop file by @harilvfs
 
@@ -1616,6 +2026,8 @@
 
 - [a00245d](https://github.com/harilvfs/carch/commit/a00245d372095138d84d24721dbd01ab6b0d4416)  *(rust)* Using nightly for linting by @harilvfs
 
+- [c683183](https://github.com/harilvfs/carch/commit/c68318350a7169f2848591da579c3e330d264809)  *(deps)* Add adwaita-icon-theme by @harilvfs
+
 - [bd9ead9](https://github.com/harilvfs/carch/commit/bd9ead91fe21ccc935077bed32fbe67f482379c9)  *(deny)* Add cargo-deny configuration by @harilvfs
 
 - [1f44d5e](https://github.com/harilvfs/carch/commit/1f44d5ee730fc99b4469fbfc7aa40017d5fda274) Fix typos and taplo fmt check by @harilvfs
@@ -1703,6 +2115,8 @@
 
 
 - [7e314f9](https://github.com/harilvfs/carch/commit/7e314f928c4e86c7dbe9418ffa22b031e020e9c0)  *(colors)* Embed colors.sh and adjust sourcing for runtime scripts (#463) by @harilvfs
+
+- [763dd7a](https://github.com/harilvfs/carch/commit/763dd7acf8acd1e690a1abc1861bfda6ad80ab69)  *(deps)* Added git by @harilvfs
 
 - [f6c72a1](https://github.com/harilvfs/carch/commit/f6c72a15c635d6d3fcade22fb9f5a271742d8b72) Add trash-cli as need in profiles by @harilvfs
 
@@ -1940,6 +2354,12 @@
 
 - [c140aaf](https://github.com/harilvfs/carch/commit/c140aaf0380c01cd98992a9231581e1fe4fdc272) Maybe final by @harilvfs
 
+- [a87bfc4](https://github.com/harilvfs/carch/commit/a87bfc4701ca0e4fb509ccdbeed375ef0811d059)  *(deps)* Add missing azote pkg [swaywm script] by @harilvfs
+
+- [543a567](https://github.com/harilvfs/carch/commit/543a567ff023ae2d6c9f119a269fe316a1cef8cb)  *(deps)* Add xwayland dependencies [ swaywm ] by @harilvfs
+
+- [533f8fc](https://github.com/harilvfs/carch/commit/533f8fc26086326b8268d87c89f0dd4775e14704)  *(deps)* Add podman [ distrobox missing deps ] by @harilvfs
+
 
 
 ## [4.4.6](https://github.com/harilvfs/carch/compare/v4.4.5...v4.4.6) - 2025-05-20
@@ -2109,6 +2529,8 @@
 
 ### ⚙️ Miscellaneous Tasks
 
+
+- [de7159c](https://github.com/harilvfs/carch/commit/de7159cb68851b44b599a7f5a8931b319ff8d7ac)  *(deps)* Add papirus icon theme by @harilvfs
 
 - [935d28c](https://github.com/harilvfs/carch/commit/935d28cdf72c522231228a26bd3172bb8df33782) Using theme url my dwm repo by @harilvfs
 
