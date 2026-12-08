@@ -159,7 +159,7 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "carch-cli"
-version = "6.1.6"
+version = "6.2.0"
 dependencies = [
  "carch-core",
  "clap",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "carch-core"
-version = "6.1.6"
+version = "6.2.0"
 dependencies = [
  "crossterm",
  "fuzzy-matcher",
@@ -2766,7 +2766,7 @@ checksum = "32ac00cd3f8ec9c1d33fb3e7958a82df6989c42d747bd326c822b1d625283547"
 
 [[package]]
 name = "xtask"
-version = "6.1.6"
+version = "6.2.0"
 dependencies = [
  "anyhow",
  "carch-cli",
