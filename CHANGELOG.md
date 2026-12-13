@@ -1,5 +1,15 @@
 [![carch](https://raw.githubusercontent.com/harilvfs/assets/refs/heads/main/carch/carch.jpg)](https://carch.chalisehari.com.np)
 
+## [6.3.1](https://github.com/harilvfs/carch/compare/v6.3.0...v6.3.1) - 2026-12-13
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [290047f](https://github.com/harilvfs/carch/commit/290047f6e5e2e8032a2c6490cb6bad6f191d1c1e)  *(tape)* Revert to previous extension step by @harilvfs
+
+
+
 ## [6.3.0](https://github.com/harilvfs/carch/compare/v6.2.0...v6.3.0) - 2026-12-13
 
 
