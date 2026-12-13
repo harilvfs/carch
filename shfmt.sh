@@ -10,6 +10,10 @@ cd "$(dirname "$0")" || exit 1
 
 echo "Formatting shell scripts..."
 
-find . -type f -name "*.sh" | grep -v './carch-core/src/modules/Browser/Extensions.sh' | xargs shfmt -i 4 -sr -kp -w
+find . -type f -name "*.sh" \
+    ! -path './carch-core/src/modules/Browser/Extensions.sh' \
+    ! -path './carch-core/src/modules/Desktop/Dwm.sh' \
+    ! -path './carch-core/src/modules/Packages/Streaming.sh' \
+    -print0 | xargs -0 shfmt -i 4 -sr -kp -w
 
 echo "Formatting complete."
