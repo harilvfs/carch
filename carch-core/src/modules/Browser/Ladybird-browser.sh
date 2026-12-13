@@ -19,6 +19,56 @@ show_ladybird_intro() {
     echo
 }
 
+install_arch() {
+    print_message "$CYAN" "Setting up the official Ladybird pacman repository..."
+
+    local key_file
+    key_file=$(mktemp)
+    if ! curl -fsSL "https://pacman.ladybird.org/ladybird.asc" -o "$key_file"; then
+        print_message "$RED" "Failed to download the Ladybird repository key."
+        rm -f "$key_file"
+        return 1
+    fi
+
+    sudo pacman-key --add "$key_file"
+    sudo pacman-key --lsign-key 550627EF1D1AC4D98BE05171A91E4BECC1DB2672
+    rm -f "$key_file"
+
+    if ! grep -q '^\[ladybird\]' /etc/pacman.conf; then
+        sudo tee -a /etc/pacman.conf > /dev/null << 'EOF'
+
+[ladybird]
+SigLevel = Required DatabaseRequired
+Server = https://pacman.ladybird.org/$arch
+EOF
+    fi
+
+    sudo pacman -Syu --noconfirm ladybird
+}
+
+install_fedora() {
+    print_message "$CYAN" "Setting up the official Ladybird RPM repository..."
+
+    local repo_file
+    repo_file=$(mktemp)
+    if ! curl -fsSL "https://rpm.ladybird.org/ladybird.repo" -o "$repo_file"; then
+        print_message "$RED" "Failed to download the Ladybird RPM repository file."
+        rm -f "$repo_file"
+        return 1
+    fi
+
+    sudo cp "$repo_file" /etc/yum.repos.d/ladybird.repo
+    rm -f "$repo_file"
+
+    sudo dnf install -y ladybird
+}
+
+install_opensuse() {
+    print_message "$CYAN" "Installing the official Ladybird Flatpak..."
+    install_flatpak
+    flatpak install -y --user https://flatpak.ladybird.org/ladybird.flatpakref
+}
+
 install_ubuntu() {
     print_message "$CYAN" "Setting up the official Ladybird apt repository..."
 
@@ -34,13 +84,13 @@ install_ubuntu() {
     key_file=$(mktemp)
     sources_file=$(mktemp)
 
-    if ! wget -qO "$key_file" "https://apt.ladybird.org/ladybird.asc"; then
+    if ! curl -fsSL "https://apt.ladybird.org/ladybird.asc" -o "$key_file"; then
         print_message "$RED" "Failed to download the Ladybird repository key."
         rm -f "$key_file" "$sources_file"
         return 1
     fi
 
-    if ! wget -qO "$sources_file" "https://apt.ladybird.org/ladybird-${codename}.sources"; then
+    if ! curl -fsSL "https://apt.ladybird.org/ladybird-${codename}.sources" -o "$sources_file"; then
         print_message "$RED" "No Ladybird apt repository found for Ubuntu '${codename}'."
         print_message "$YELLOW" "Check https://ladybird.org/download/ for supported releases."
         rm -f "$key_file" "$sources_file"
