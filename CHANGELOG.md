@@ -1,5 +1,35 @@
 [![carch](https://raw.githubusercontent.com/harilvfs/assets/refs/heads/main/carch/carch.jpg)](https://carch.chalisehari.com.np)
 
+## [6.3.0](https://github.com/harilvfs/carch/compare/v6.2.0...v6.3.0) - 2026-12-13
+
+
+### 🚀 Features
+
+
+- [bf9b171](https://github.com/harilvfs/carch/commit/bf9b1717203f7834cf65b5f4cbf1ee00759d750e)  *(browser)* Seprate the ladybird official and nightly script by @harilvfs
+
+- [1e29a53](https://github.com/harilvfs/carch/commit/1e29a53701927f4db0087619b9c75bb2d9228f55)  *(browser)* `ladybird` add support for ubuntu linux by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [b9333c7](https://github.com/harilvfs/carch/commit/b9333c7e86a5f9ed375de88c5d865f5e8a7da4e7)  *(deps)* Update serde deps by @harilvfs
+
+- [03f1e74](https://github.com/harilvfs/carch/commit/03f1e74390b0ba8623673d00ca419fba841ad152)  *(shfmt)* Ignore dwm.sh and streaming.sh for fmt by @harilvfs
+
+- [d977b67](https://github.com/harilvfs/carch/commit/d977b679d755f6296d9de377177f592c9e50e869)  *(browser)* `ladybir` add install function back by @harilvfs
+
+
+
+### ⚙️ Miscellaneous Tasks
+
+
+- [32221d8](https://github.com/harilvfs/carch/commit/32221d8587c49404c213073970f5bbb6cbc1f39f)  *(scripts)* Fix some shellcheck warnings by @harilvfs
+
+
+
 ## [6.2.0](https://github.com/harilvfs/carch/compare/v6.1.6...v6.2.0) - 2026-12-08
 
 
