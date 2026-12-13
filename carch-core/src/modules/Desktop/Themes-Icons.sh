@@ -124,7 +124,7 @@ setup_themes() {
 
     check_and_create_dir "$HOME/.themes"
 
-    cp -r "$tmp_dir"/* "$HOME/.themes/" 2> /dev/null
+    cp -R "$tmp_dir"/* "$HOME/.themes/" 2> /dev/null
     cleanup_files "$HOME/.themes"
 
     rm -rf "$tmp_dir"
@@ -139,7 +139,7 @@ setup_icons() {
 
     check_and_create_dir "$HOME/.icons"
 
-    cp -r "$tmp_dir"/* "$HOME/.icons/" 2> /dev/null
+    cp -R "$tmp_dir"/* "$HOME/.icons/" 2> /dev/null
     cleanup_files "$HOME/.icons"
 
     rm -rf "$tmp_dir"

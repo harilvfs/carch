@@ -121,7 +121,7 @@ setup_fish_config() {
     if [[ -d "$HOME/dwm/config/fish" ]]; then
         print_message "$CYAN" "Applying Fish configuration..."
         mkdir -p "$FISH_CONFIG"
-        cp -r "$HOME/dwm/config/fish/"* "$FISH_CONFIG/"
+        cp -R "$HOME/dwm/config/fish/"* "$FISH_CONFIG/"
         print_message "$GREEN" "Fish configuration applied!"
         rm -rf "$HOME/dwm"
     else

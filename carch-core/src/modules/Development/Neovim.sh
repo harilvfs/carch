@@ -88,7 +88,7 @@ setup_nvchad() {
     fi
 
     print_message "$GREEN" "Applying NvChad configuration..."
-    cp -r "$nvchad_dir/nvim/"* "$nvim_config_dir/"
+    cp -R "$nvchad_dir/nvim/"* "$nvim_config_dir/"
 
     print_message "$GREEN" "Cleaning up..."
     rm -rf "$nvchad_dir"

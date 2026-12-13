@@ -57,7 +57,7 @@ setup_config() {
     if [[ -d "$HOME/dwm/config/helix" ]]; then
         print_message "$CYAN" "Applying Helix configuration..."
         mkdir -p "$HELIX_CONFIG"
-        cp -r "$HOME/dwm/config/helix/"* "$HELIX_CONFIG/"
+        cp -R "$HOME/dwm/config/helix/"* "$HELIX_CONFIG/"
         print_message "$GREEN" "Helix configuration applied!"
         rm -rf "$HOME/dwm"
     else
