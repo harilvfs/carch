@@ -10,7 +10,8 @@
 - **Floorp**: *A highly customizable Firefox-based browser with unique UI features.*
 - **Google-chrome**: *Cross-platform browser developed by Google.*
 - **Helium-browser**: *A lightweight, privacy-focused browser (currently in Beta).*
-- **Ladybird-browser**: *Truly independent web browser with its own engine. Nightly packages, AppImage, and Flatpak (pre-alpha).*
+- **Ladybird-Nightly**: *Unofficial Ladybird nightly builds from harilvfs/ladybird-nightly, with native packages, AppImage, and Flatpak.*
+- **Ladybird-browser**: *Official Ladybird alpha browser with its own engine, installed from the official Arch and Fedora repositories or the official Flatpak on openSUSE.*
 - **Librewolf**: *A hardened fork of Firefox focused on privacy and security.*
 - **Lynx**: *Lightweight text-based web browser for terminal environments.*
 - **Opera**: *A versatile browser featuring a built-in VPN and social media sidebar.*

@@ -22,8 +22,11 @@ description = "Cross-platform browser developed by Google."
 [Helium-browser]
 description = "A lightweight, privacy-focused browser (currently in Beta)."
 
+[Ladybird-Nightly]
+description = "Unofficial Ladybird nightly builds from harilvfs/ladybird-nightly, with native packages, AppImage, and Flatpak."
+
 [Ladybird-browser]
-description = "Truly independent web browser with its own engine. Nightly packages, AppImage, and Flatpak (pre-alpha)."
+description = "Official Ladybird alpha browser with its own engine, installed from the official Arch and Fedora repositories or the official Flatpak on openSUSE."
 
 [Librewolf]
 description = "A hardened fork of Firefox focused on privacy and security."
