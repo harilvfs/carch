@@ -89,7 +89,7 @@ Sleep 0.5s
 
 Type "/" Sleep 0.2s
 
-Type@200ms "ladybird-browser" Sleep 0.5s Enter
+Type@200ms "Extensions" Sleep 0.5s Enter
 
 Sleep 0.5s
 
@@ -101,9 +101,15 @@ Type "y"
 
 Sleep 1s
 
-Type "y" Sleep 1s Enter
+Type "1" Sleep 1s Enter
 
-Sleep 10s
+Sleep 1s
+
+Type "b" Sleep 1s Enter
+
+Sleep 1s
+
+Type "3" Sleep 1s Enter
 
 Sleep 0.5s
 
