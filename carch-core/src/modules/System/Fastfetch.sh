@@ -73,7 +73,7 @@ check_fastfetch() {
             "Fedora") sudo dnf install -y fastfetch git ;;
             "openSUSE") sudo zypper install -y fastfetch git ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
         print_message "$GREEN" "Fastfetch has been installed."

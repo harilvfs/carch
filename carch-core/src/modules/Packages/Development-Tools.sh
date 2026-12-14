@@ -17,6 +17,9 @@ install_nodejs() {
         "openSUSE")
             install_package "nodejs22" ""
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -33,6 +36,9 @@ install_python() {
             ;;
         "openSUSE")
             install_package "python313" ""
+            ;;
+        *)
+            unsupported_distro
             ;;
     esac
 }

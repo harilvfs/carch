@@ -179,6 +179,9 @@ install_font() {
                 "Arch") install_font_arch "ttf-firacode-nerd" ;;
                 "openSUSE") install_opensuse_system_fonts "fira-code-fonts" ;;
                 "Fedora") install_font_fedora "FiraCode" ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -187,6 +190,9 @@ install_font() {
                 "Arch") install_font_arch "ttf-meslo-nerd" ;;
                 "openSUSE") install_opensuse_system_fonts "meslo-lg-fonts" ;;
                 "Fedora") install_font_fedora "Meslo" ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -195,6 +201,9 @@ install_font() {
                 "Arch") install_font_arch ttf-jetbrains-mono-nerd ttf-jetbrains-mono ;;
                 "openSUSE") install_opensuse_system_fonts "jetbrains-mono-fonts" ;;
                 "Fedora") install_fedora_system_fonts "jetbrains-mono-fonts-all" ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -203,6 +212,9 @@ install_font() {
                 "Arch") install_font_arch "ttf-hack-nerd" ;;
                 "openSUSE") install_opensuse_system_fonts "hack-fonts" ;;
                 "Fedora") install_font_fedora "Hack" ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -211,6 +223,9 @@ install_font() {
                 "Arch") install_font_arch ttf-cascadia-mono-nerd ttf-cascadia-code-nerd ;;
                 "openSUSE") install_font_opensuse "CascadiaMono" ;;
                 "Fedora") install_font_fedora "CascadiaMono" ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -219,6 +234,9 @@ install_font() {
                 "Arch") install_font_arch "terminus-font" ;;
                 "openSUSE") install_font_opensuse "Terminus" ;;
                 "Fedora") install_font_fedora "Terminus" ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -227,6 +245,9 @@ install_font() {
                 "Arch") install_font_arch noto-fonts noto-fonts-emoji noto-fonts-cjk noto-fonts-extra ;;
                 "openSUSE") install_opensuse_system_fonts google-noto-fonts noto-coloremoji-fonts ;;
                 "Fedora") install_fedora_system_fonts google-noto-fonts google-noto-emoji-fonts ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -235,6 +256,9 @@ install_font() {
                 "Arch") install_font_arch ttf-dejavu ;;
                 "openSUSE") install_opensuse_system_fonts "dejavu-fonts" ;;
                 "Fedora") install_fedora_system_fonts dejavu-sans-fonts ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -254,6 +278,9 @@ install_font() {
                     fc-cache -vf "$HOME/.fonts"
                     print_message "$GREEN" "JoyPixels installed successfully to ~/.fonts!"
                     ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
 
@@ -267,6 +294,9 @@ install_font() {
                     ;;
                 "openSUSE") install_opensuse_system_fonts "fontawesome-fonts" ;;
                 "Fedora") install_fedora_system_fonts fontawesome-fonts-all ;;
+                *)
+                    unsupported_distro
+                    ;;
         esac
             ;;
     esac

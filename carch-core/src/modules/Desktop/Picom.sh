@@ -90,6 +90,9 @@ install_dependencies_normal() {
         "Arch") sudo pacman -S --needed --noconfirm picom ;;
         "Fedora") sudo dnf install -y picom ;;
         "openSUSE") sudo zypper install -y picom ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -190,6 +193,9 @@ main() {
                     ;;
                 "openSUSE")
                     install_picom_ftlabs_opensuse
+                    ;;
+                *)
+                    unsupported_distro
                     ;;
         esac
             download_config "https://raw.githubusercontent.com/harilvfs/dwm/refs/heads/main/config/picom/picom.conf"

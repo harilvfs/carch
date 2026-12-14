@@ -33,6 +33,9 @@ install_qemu_kvm() {
             sudo systemctl enable --now libvirtd
             sudo usermod -aG libvirt "$USER"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

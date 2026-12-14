@@ -55,7 +55,7 @@ install_sddm() {
             "Fedora") sudo dnf install -y sddm ;;
             "openSUSE") sudo zypper install -y sddm ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else

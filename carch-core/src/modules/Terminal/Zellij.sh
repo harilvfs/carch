@@ -47,7 +47,7 @@ check_essential_dependencies() {
                 ;;
             "openSUSE") sudo zypper install -y "${missing[@]}" > /dev/null 2>&1 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     fi

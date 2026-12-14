@@ -17,7 +17,7 @@ install_dunst() {
             "Fedora") sudo dnf install -y dunst ;;
             "openSUSE") sudo zypper install -y dunst ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else
@@ -31,6 +31,9 @@ install_papirus_icon_theme() {
         "Arch") sudo pacman -Sy --noconfirm papirus-icon-theme ;;
         "Fedora") sudo dnf install -y papirus-icon-theme ;;
         "openSUSE") sudo zypper install -y papirus-icon-theme ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

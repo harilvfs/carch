@@ -20,13 +20,22 @@ pub fn render_header(f: &mut Frame, app: &App, area: Rect) {
         .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
         .split(inner_area);
 
-    let left_text = Text::from(Line::from(vec![
+    let mut left_spans = vec![
         Span::styled(
             " Carch  󰏗 ",
             Style::default().fg(app.theme.accent).add_modifier(Modifier::BOLD),
         ),
-        Span::raw(format!(" │ {}", app.distro)),
-    ]));
+        Span::raw(" │ "),
+    ];
+    if crate::distro::is_supported(&app.distro) {
+        left_spans.push(Span::raw(app.distro.clone()));
+    } else {
+        left_spans.push(Span::styled(
+            format!("{} (unsupported)", app.distro),
+            Style::default().fg(app.theme.warning),
+        ));
+    }
+    let left_text = Text::from(Line::from(left_spans));
     f.render_widget(Paragraph::new(left_text).alignment(Alignment::Left), chunks[0]);
 
     let breadcrumb = if let Some(script_idx) = app.scripts.state.selected() {

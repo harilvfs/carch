@@ -18,6 +18,9 @@ install_ungoogled_chromium() {
         "openSUSE")
             install_package "" "io.github.ungoogled_software.ungoogled_chromium"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

@@ -51,6 +51,9 @@ install_thorium_browser() {
             cd - > /dev/null || return
             rm -rf "$temp_dir"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

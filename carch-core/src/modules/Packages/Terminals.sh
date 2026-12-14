@@ -49,6 +49,9 @@ install_hyper() {
                 print_message "$RED" "Failed to download Hyper RPM."
         fi
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

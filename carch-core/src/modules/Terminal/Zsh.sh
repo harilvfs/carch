@@ -41,7 +41,7 @@ check_essential_dependencies() {
             "Fedora") sudo dnf install -y "${missing[@]}" > /dev/null 2>&1 ;;
             "openSUSE") sudo zypper install -y "${missing[@]}" > /dev/null 2>&1 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     fi
@@ -133,6 +133,9 @@ install_zsh_dependencies() {
         "openSUSE")
             sudo zypper install -y zsh trash-cli eza
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -146,6 +149,9 @@ install_powerlevel10k() {
         "Fedora" | "openSUSE")
             sudo git clone --depth=1 https://github.com/romkatv/powerlevel10k.git /usr/share/zsh-theme-powerlevel10k
             echo 'source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme' >> ~/.zshrc
+            ;;
+        *)
+            unsupported_distro
             ;;
     esac
 }
@@ -219,6 +225,9 @@ install_pokemon_colorscripts() {
                 exit 1
         fi
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -228,6 +237,9 @@ install_zoxide() {
         "Arch") sudo pacman -S --noconfirm zoxide ;;
         "Fedora") sudo dnf install -y zoxide ;;
         "openSUSE") sudo zypper install -y zoxide ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

@@ -87,6 +87,9 @@ install_packages() {
             print_message "$YELLOW" "NOTE: openSUSE uses i3lock instead of slock (slock is not available in official repositories)."
             print_message "$YELLOW" "To manually lock your screen, run: i3lock"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -182,7 +185,7 @@ install_nerd_font() {
             sudo zypper install -y meslo-lg-fonts || exit 1
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 

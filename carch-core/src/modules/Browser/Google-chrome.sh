@@ -22,6 +22,9 @@ install_google_chrome() {
             sudo rpm --import https://dl-ssl.google.com/linux/linux_signing_key.pub
             install_package "google-chrome-stable" "com.google.Chrome"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

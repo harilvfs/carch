@@ -20,6 +20,7 @@ pub enum AppMode {
     ThemeSelector,
     RootWarning,
     TermuxWarning,
+    UnsupportedDistro,
 }
 
 #[derive(PartialEq, Eq, Debug, Clone, Copy)]

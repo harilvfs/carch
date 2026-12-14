@@ -39,7 +39,7 @@ install_bluetooth() {
             sudo zypper install -y bluez blueman
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 

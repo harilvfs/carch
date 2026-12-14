@@ -19,6 +19,7 @@ fn mode_info(app: &App) -> (&'static str, Color) {
         AppMode::RunScript => ("Running", app.theme.warning),
         AppMode::RootWarning => ("Root Warn", app.theme.error),
         AppMode::TermuxWarning => ("Note", app.theme.warning),
+        AppMode::UnsupportedDistro => ("Distro", app.theme.warning),
         AppMode::ThemeSelector => ("Theme", app.theme.primary),
     }
 }
@@ -45,6 +46,7 @@ fn contextual_hints(app: &App) -> &'static str {
         AppMode::RunScript => "Ctrl+C:Kill  PgUp/PgDn:Scroll",
         AppMode::RootWarning => "y:Continue  n/q:Quit",
         AppMode::TermuxWarning => "o/Enter:Acknowledge",
+        AppMode::UnsupportedDistro => "o/Enter:Acknowledge  q:Quit",
         AppMode::ThemeSelector => "↑/↓:Navigate  Enter:Set default  q/Esc/t:Close",
     }
 }

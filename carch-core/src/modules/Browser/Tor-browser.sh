@@ -16,6 +16,9 @@ install_tor_browser() {
         "openSUSE")
             install_package "torbrowser-launcher" "org.torproject.torbrowser-launcher"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

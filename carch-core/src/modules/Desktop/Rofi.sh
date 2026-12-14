@@ -30,7 +30,7 @@ install_rofi() {
             "Fedora") sudo dnf install -y rofi ;;
             "openSUSE") sudo zypper install -y rofi ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else

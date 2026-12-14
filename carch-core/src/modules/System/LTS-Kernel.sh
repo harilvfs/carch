@@ -56,7 +56,7 @@ main() {
             exit 0
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 

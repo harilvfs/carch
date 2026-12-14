@@ -1,0 +1,15 @@
+# modules not listed here support the default list.
+# keys are `Category/Script` using the file stem.
+
+default = ["Arch", "Fedora", "openSUSE"]
+
+[modules]
+"Browser/Ladybird-Nightly" = ["Arch", "Fedora", "openSUSE", "Ubuntu"]
+"Browser/Ladybird-browser" = ["Arch", "Fedora", "openSUSE", "Ubuntu"]
+
+# arch only: aur helpers and chaotic-aur need pacman.
+"System/Aur" = ["Arch"]
+"System/Chaotic-Aur" = ["Arch"]
+"System/LTS-Kernel" = ["Arch"]
+
+"Terminal/Termux" = ["Termux"]

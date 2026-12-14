@@ -20,6 +20,9 @@ install_netflix() {
         "Arch")
             install_package "netflix" ""
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

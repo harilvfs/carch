@@ -31,7 +31,7 @@ setup_kitty() {
             "Fedora") sudo dnf install kitty -y ;;
             "openSUSE") sudo zypper install -y kitty ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else
@@ -80,7 +80,7 @@ install_font() {
                 sudo zypper install -y jetbrains-mono-fonts
                 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else

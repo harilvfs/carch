@@ -108,7 +108,7 @@ install_flatpak() {
             "openSUSE") sudo zypper install -y flatpak ;;
             "Arch") sudo pacman -S --noconfirm flatpak ;;
             *)
-                exit 1
+                unsupported_distro "Flatpak installation"
                 ;;
         esac
     fi
@@ -204,11 +204,12 @@ install_package() {
             ;;
         *)
             if [ -n "$flatpak_id" ]; then
-                print_message "$YELLOW" "Unsupported distribution for native packages. Falling back to Flatpak."
+                print_message "$YELLOW" "Native packages are not supported on $DISTRO (Carch supports $SUPPORTED_DISTROS). Falling back to Flatpak."
                 install_flatpak
                 flatpak install -y flathub "$flatpak_id"
         else
-                print_message "$RED" "Cannot install $package_name. Unsupported distribution and no Flatpak ID provided."
+                print_message "$RED" "Cannot install $package_name: native packages are not supported on $DISTRO."
+                print_message "$YELLOW" "Carch supports $SUPPORTED_DISTROS. Install $package_name manually for $DISTRO."
         fi
             ;;
     esac
