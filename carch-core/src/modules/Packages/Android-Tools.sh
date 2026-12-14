@@ -15,6 +15,9 @@ install_gvfs_mtp() {
         "openSUSE")
             pkg_name="mtp-tools"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
     install_package "$pkg_name" ""
 }
@@ -36,6 +39,9 @@ install_jdk() {
             ;;
         "openSUSE")
             pkg_name="java-17-openjdk"
+            ;;
+        *)
+            unsupported_distro
             ;;
     esac
     install_package "$pkg_name" ""

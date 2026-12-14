@@ -34,7 +34,7 @@ install_ghostty() {
                 ;;
             "openSUSE") sudo zypper install -y ghostty ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else
@@ -55,7 +55,7 @@ install_fonts() {
                 sudo zypper install -y jetbrains-mono-fonts
                 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else

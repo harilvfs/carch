@@ -70,7 +70,7 @@ check_essential_dependencies() {
             "Fedora") sudo dnf install -y "${missing[@]}" > /dev/null 2>&1 ;;
             "openSUSE") sudo zypper install -y "${missing[@]}" > /dev/null 2>&1 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     fi
@@ -124,7 +124,7 @@ install_eza() {
             sudo zypper install -y eza
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 }
@@ -168,7 +168,7 @@ install_distro_packages() {
             sudo zypper install -y bash bash-completion
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 }
@@ -242,6 +242,9 @@ install_pokemon_colorscripts() {
         fi
             rm -rf "$POKEMON_DIR"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -306,6 +309,9 @@ setup_zoxide() {
             "Arch") sudo pacman -S --noconfirm zoxide ;;
             "Fedora") sudo dnf install -y zoxide ;;
             "openSUSE") sudo zypper install -y zoxide ;;
+            *)
+                unsupported_distro
+                ;;
         esac
     fi
 }

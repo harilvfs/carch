@@ -35,7 +35,7 @@ installAlacritty() {
         "Fedora") sudo dnf install alacritty -y ;;
         "openSUSE") sudo zypper install -y alacritty ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 

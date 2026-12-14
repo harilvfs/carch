@@ -86,6 +86,9 @@ install_dependencies() {
                 exit 1
         }
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 
     print_message "$GREEN" "Dependencies installed successfully."

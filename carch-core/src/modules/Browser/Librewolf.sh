@@ -19,6 +19,9 @@ install_librewolf() {
             sudo zypper refresh
             install_package "LibreWolf" "io.gitlab.librewolf-community"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

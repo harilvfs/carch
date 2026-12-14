@@ -42,8 +42,7 @@ install_dependencies() {
                 make gcc jetbrains-mono-fonts git tree-sitter
             ;;
         *)
-            print_message "$RED" "Unsupported distribution."
-            exit 1
+            unsupported_distro
             ;;
     esac
 

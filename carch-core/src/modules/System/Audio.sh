@@ -75,6 +75,9 @@ install_pipewire() {
                 exit 1
         fi
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 
     print_message "$GREEN" "PipeWire packages installed successfully."

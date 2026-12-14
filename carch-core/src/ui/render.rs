@@ -133,6 +133,11 @@ fn ui(f: &mut Frame, app: &mut App) {
             let popup_area = centered_rect(98, 96, area);
             popups::termux_warning::render_termux_warning_popup(f, app, popup_area);
         }
+        AppMode::UnsupportedDistro => {
+            let area = app.script_panel_area;
+            let popup_area = centered_rect(70, 40, area);
+            popups::distro_warning::render_distro_warning_popup(f, app, popup_area);
+        }
     }
 }
 
@@ -297,6 +302,7 @@ fn handle_event(app: &mut App, event: Event, options: &UiOptions) -> Result<()> 
                     AppMode::ThemeSelector => app.handle_key_theme_selector_mode(key),
                     AppMode::RootWarning => app.handle_key_root_warning_mode(key),
                     AppMode::TermuxWarning => app.handle_key_termux_warning_mode(key),
+                    AppMode::UnsupportedDistro => app.handle_key_unsupported_distro_mode(key),
                     AppMode::RunScript => {}
                 }
             }

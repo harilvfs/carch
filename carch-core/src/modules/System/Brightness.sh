@@ -63,6 +63,9 @@ check_brightnessctl() {
                     "Arch") sudo pacman -S --noconfirm brightnessctl ;;
                     "Fedora") sudo dnf install -y brightnessctl ;;
                     "openSUSE") sudo zypper install -y brightnessctl ;;
+                    *)
+                        unsupported_distro
+                        ;;
                 esac
                 if [ $? -eq 0 ]; then
                     print_message "$GREEN" "Installation successful!"

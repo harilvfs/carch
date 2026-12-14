@@ -131,8 +131,7 @@ install_ladybird_browser() {
             install_ubuntu
             ;;
         *)
-            print_message "$RED" "Unsupported distribution: $DISTRO"
-            return 1
+            unsupported_distro
             ;;
     esac
 }

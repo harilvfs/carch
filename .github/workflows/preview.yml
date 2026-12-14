@@ -38,6 +38,7 @@ jobs:
       - name: Generate preview with VHS
         run: |
           docker run --rm \
+            -e CARCH_DISTRO=Arch \
             -v $PWD:/vhs \
             -v /usr/local/bin/carch:/usr/local/bin/carch \
             vhs-with-arch-deps \

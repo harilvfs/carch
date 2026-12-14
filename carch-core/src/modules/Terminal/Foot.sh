@@ -37,7 +37,7 @@ install_foot() {
                 sudo zypper install -y foot
                 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else
@@ -61,7 +61,7 @@ install_fonts() {
                 sudo zypper install -y jetbrains-mono-fonts
                 ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     else

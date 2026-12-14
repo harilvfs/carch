@@ -18,6 +18,9 @@ install_vivaldi() {
             sudo zypper ar https://repo.vivaldi.com/archive/vivaldi-suse.repo
             install_package "vivaldi-stable" "com.vivaldi.Vivaldi"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

@@ -16,8 +16,7 @@ install_brave_origin() {
             "Fedora") sudo dnf install -y curl ;;
             "openSUSE") sudo zypper install -y curl ;;
             *)
-                print_message "$RED" "curl is required to install Brave Origin."
-                return 1
+                unsupported_distro
                 ;;
         esac
     fi

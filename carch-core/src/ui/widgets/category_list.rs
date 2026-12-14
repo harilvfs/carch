@@ -23,7 +23,12 @@ pub fn render_category_list(f: &mut Frame, app: &mut App, area: Rect) {
     if app.categories.items.is_empty() {
         let inner = block.inner(area);
         f.render_widget(block, area);
-        let empty = Paragraph::new("No categories found")
+        let message = if crate::distro::is_supported(&app.distro) {
+            "No categories found".to_string()
+        } else {
+            format!("No modules support {}", app.distro)
+        };
+        let empty = Paragraph::new(message)
             .style(Style::default().fg(Color::Gray))
             .alignment(Alignment::Center);
         f.render_widget(empty, inner);

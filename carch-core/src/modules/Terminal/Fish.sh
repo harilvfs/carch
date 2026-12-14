@@ -77,7 +77,7 @@ install_fish_packages() {
             sudo zypper install -y fish google-noto-fonts noto-coloremoji-fonts git eza trash-cli
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 }
@@ -99,7 +99,7 @@ install_zoxide() {
             sudo zypper install -y zoxide
             ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 }

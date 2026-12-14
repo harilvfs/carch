@@ -44,7 +44,7 @@ check_and_install_npm() {
         "Fedora") sudo dnf install -y nodejs npm ;;
         "openSUSE") sudo zypper install -y nodejs22 ;;
         *)
-            exit 1
+            unsupported_distro
             ;;
     esac
 

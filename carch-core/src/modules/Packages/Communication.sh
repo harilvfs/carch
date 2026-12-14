@@ -72,6 +72,9 @@ install_keybase() {
         "openSUSE")
             install_package "keybase-client" ""
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -102,6 +105,9 @@ install_protonvpn() {
             ;;
         "openSUSE")
             install_package "protonvpn-gui" ""
+            ;;
+        *)
+            unsupported_distro
             ;;
     esac
 }

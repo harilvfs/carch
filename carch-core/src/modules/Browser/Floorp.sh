@@ -18,6 +18,9 @@ install_floorp() {
         "openSUSE")
             install_package "" "one.ablaze.floorp"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

@@ -19,7 +19,7 @@ check_curl() {
             "Fedora") sudo dnf install -y curl ;;
             "openSUSE") sudo zypper install -y curl ;;
             *)
-                exit 1
+                unsupported_distro
                 ;;
         esac
     fi

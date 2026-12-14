@@ -16,13 +16,16 @@ fn key(code: KeyCode) -> KeyEvent {
 }
 
 fn make_app(modules_dir: &std::path::Path) -> App {
-    let app = App::new(&UiOptions {
-        log_mode:     false,
-        theme:        "catppuccin-mocha".to_string(),
-        theme_locked: false,
-        is_root:      false,
-        log_path:     None,
-    });
+    let app = App::with_distro(
+        &UiOptions {
+            log_mode:     false,
+            theme:        "catppuccin-mocha".to_string(),
+            theme_locked: false,
+            is_root:      false,
+            log_path:     None,
+        },
+        "Arch".to_string(),
+    );
     let mut app = app;
     app.modules_dir = modules_dir.to_path_buf();
     app.load_scripts(modules_dir).expect("load embedded scripts");
@@ -352,12 +355,64 @@ fn root_warning_popup_when_is_root_true() {
         is_root:      true,
         log_path:     None,
     };
-    let mut app = App::new(&opts);
+    let mut app = App::with_distro(&opts, "Arch".to_string());
     app.modules_dir = modules_dir.clone();
     app.load_scripts(&modules_dir).unwrap();
     assert_eq!(app.mode, AppMode::RootWarning);
     app.handle_key_root_warning_mode(key(KeyCode::Char('y')));
     assert_eq!(app.mode, AppMode::Normal);
+}
+
+#[test]
+fn unsupported_distro_warns_and_hides_arch_only_modules() {
+    let tmp = TempDir::new().unwrap();
+    extract_scripts(tmp.path()).unwrap();
+    let modules_dir = tmp.path().join("modules");
+    let opts = UiOptions {
+        log_mode:     false,
+        theme:        "catppuccin-mocha".into(),
+        theme_locked: false,
+        is_root:      false,
+        log_path:     None,
+    };
+    let mut app = App::with_distro(&opts, "Ubuntu".to_string());
+    app.modules_dir = modules_dir.clone();
+    app.load_scripts(&modules_dir).unwrap();
+
+    assert_eq!(app.mode, AppMode::UnsupportedDistro);
+
+    let names: Vec<&str> =
+        app.all_scripts.values().flatten().map(|script| script.name.as_str()).collect();
+    assert!(names.contains(&"Ladybird-Nightly"), "Ubuntu module should stay listed");
+    assert!(!names.contains(&"Kitty"), "Arch-only module should be hidden");
+    assert!(!names.contains(&"Aur"), "Arch-only module should be hidden");
+    assert!(!names.contains(&"Termux"), "Termux module should be hidden on Ubuntu");
+
+    app.handle_key_unsupported_distro_mode(key(KeyCode::Char('o')));
+    assert_eq!(app.mode, AppMode::Normal);
+}
+
+#[test]
+fn termux_only_lists_the_termux_script() {
+    let tmp = TempDir::new().unwrap();
+    extract_scripts(tmp.path()).unwrap();
+    let modules_dir = tmp.path().join("modules");
+    let opts = UiOptions {
+        log_mode:     false,
+        theme:        "catppuccin-mocha".into(),
+        theme_locked: false,
+        is_root:      false,
+        log_path:     None,
+    };
+    let mut app = App::with_distro(&opts, "Termux".to_string());
+    app.modules_dir = modules_dir.clone();
+    app.load_scripts(&modules_dir).unwrap();
+
+    assert_eq!(app.mode, AppMode::TermuxWarning);
+    assert_eq!(app.categories.items, vec!["Terminal".to_string()]);
+    let scripts = &app.all_scripts["Terminal"];
+    assert_eq!(scripts.len(), 1);
+    assert_eq!(scripts[0].name, "Termux");
 }
 
 #[test]

@@ -31,6 +31,9 @@ install_vscode() {
             sudo zypper ar -cf https://download.opensuse.org/repositories/devel:/tools:/ide:/vscode/openSUSE_Tumbleweed devel_tools_ide_vscode
             install_package "code" "com.visualstudio.code"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 
@@ -51,6 +54,9 @@ install_zed_editor() {
         "openSUSE")
             sudo zypper addrepo https://download.opensuse.org/repositories/home:hennevogel/openSUSE_Tumbleweed/home:hennevogel.repo
             install_package "zed" "dev.zed.Zed"
+            ;;
+        *)
+            unsupported_distro
             ;;
     esac
 }

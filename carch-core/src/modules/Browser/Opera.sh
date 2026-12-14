@@ -19,6 +19,9 @@ install_opera() {
         "openSUSE")
             install_package "opera" "com.opera.Opera"
             ;;
+        *)
+            unsupported_distro
+            ;;
     esac
 }
 

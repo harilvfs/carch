@@ -19,7 +19,6 @@ impl App {
             if category_path.is_dir() {
                 let category_name =
                     category_path.file_name().unwrap_or_default().to_string_lossy().into_owned();
-                categories.push(category_name.clone());
 
                 let mut scripts_in_category = Vec::new();
                 for script_entry in fs::read_dir(&category_path)? {
@@ -34,6 +33,10 @@ impl App {
                             .to_string_lossy()
                             .into_owned();
 
+                        if !crate::distro::supports(&category_name, &script_name, &self.distro) {
+                            continue;
+                        }
+
                         let script_item = ScriptItem {
                             category: category_name.clone(),
                             name:     script_name,
@@ -42,7 +45,13 @@ impl App {
                         scripts_in_category.push(script_item);
                     }
                 }
+
+                if scripts_in_category.is_empty() {
+                    continue;
+                }
+
                 scripts_in_category.sort_by(|a, b| a.name.cmp(&b.name));
+                categories.push(category_name.clone());
                 all_scripts.insert(category_name, scripts_in_category);
             }
         }
@@ -356,6 +365,20 @@ impl App {
             | crossterm::event::KeyCode::Char('O')
             | crossterm::event::KeyCode::Enter => {
                 self.mode = AppMode::Normal;
+            }
+            _ => {}
+        }
+    }
+
+    pub fn handle_key_unsupported_distro_mode(&mut self, key: crossterm::event::KeyEvent) {
+        match key.code {
+            crossterm::event::KeyCode::Char('o')
+            | crossterm::event::KeyCode::Char('O')
+            | crossterm::event::KeyCode::Enter => {
+                self.mode = AppMode::Normal;
+            }
+            crossterm::event::KeyCode::Char('q') => {
+                self.quit = true;
             }
             _ => {}
         }
