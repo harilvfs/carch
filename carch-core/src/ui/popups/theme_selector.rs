@@ -6,17 +6,7 @@ use ratatui::widgets::{Block, BorderType, Borders, Clear, List, ListItem, Paragr
 
 use crate::VALID_THEMES;
 use crate::ui::state::App;
-
-fn theme_label(name: &str) -> &str {
-    match name {
-        "catppuccin-mocha" => "Catppuccin Mocha",
-        "dracula" => "Dracula",
-        "gruvbox" => "Gruvbox",
-        "nord" => "Nord",
-        "rose-pine" => "Rosé Pine",
-        _ => name,
-    }
-}
+use crate::ui::theme::display_name;
 
 pub fn render_theme_selector_popup(f: &mut Frame, app: &App, area: Rect) {
     f.render_widget(Clear, area);
@@ -50,7 +40,7 @@ pub fn render_theme_selector_popup(f: &mut Frame, app: &App, area: Rect) {
         .iter()
         .enumerate()
         .map(|(i, name)| {
-            let label = theme_label(name);
+            let label = display_name(name);
             let prefix = if i == app.theme_selector.selected { "▸ " } else { "  " };
             let is_current = *name == app.theme.name;
             let suffix = if is_current { "  (active)" } else { "" };

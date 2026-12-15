@@ -6,6 +6,7 @@ use log::info;
 
 use super::popups::run_script::RunScriptPopup;
 use super::state::{App, AppMode, FocusedPanel};
+use super::theme::display_name;
 use crate::VALID_THEMES;
 
 impl App {
@@ -354,7 +355,7 @@ impl App {
 
     pub fn toggle_theme_selector(&mut self) {
         self.theme_selector.selected =
-            VALID_THEMES.iter().position(|t| theme_display_name(t) == self.theme.name).unwrap_or(0);
+            VALID_THEMES.iter().position(|t| display_name(t) == self.theme.name).unwrap_or(0);
         self.mode = AppMode::ThemeSelector;
     }
 
@@ -369,16 +370,10 @@ impl App {
             KeyCode::Enter => {
                 if let Some(theme) = VALID_THEMES.get(self.theme_selector.selected) {
                     if self.log_mode {
-                        info!("Set default theme to: {}", theme_display_name(theme));
+                        info!("Set default theme to: {}", display_name(theme));
                     }
                     save_theme_state(theme);
-                    self.theme = match *theme {
-                        "dracula" => super::theme::Theme::dracula(),
-                        "gruvbox" => super::theme::Theme::gruvbox(),
-                        "nord" => super::theme::Theme::nord(),
-                        "rose-pine" => super::theme::Theme::rose_pine(),
-                        _ => super::theme::Theme::catppuccin_mocha(),
-                    };
+                    self.theme = super::theme::Theme::from_name(theme);
                     self.theme_locked = true;
                 }
                 self.mode = AppMode::Normal;
@@ -393,17 +388,6 @@ impl App {
             }
             _ => {}
         }
-    }
-}
-
-fn theme_display_name(name: &str) -> &str {
-    match name {
-        "catppuccin-mocha" => "Catppuccin Mocha",
-        "dracula" => "Dracula",
-        "gruvbox" => "Gruvbox",
-        "nord" => "Nord",
-        "rose-pine" => "Rosé Pine",
-        _ => name,
     }
 }
 

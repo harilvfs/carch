@@ -429,6 +429,14 @@ fn theme_name_round_trips_through_options() {
 }
 
 #[test]
+fn every_valid_theme_resolves_to_its_label() {
+    for name in carch_core::VALID_THEMES {
+        let label = carch_core::ui::theme::display_name(name);
+        assert_eq!(Theme::from_name(name).name, label, "theme {name}");
+    }
+}
+
+#[test]
 fn has_description_matches_desc_toml() {
     let fx = fixture();
     let (cat, name) = fx

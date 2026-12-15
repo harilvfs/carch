@@ -20,6 +20,7 @@ use super::widgets::category_list::render_category_list;
 use super::widgets::header::render_header;
 use super::widgets::script_list::render_script_list;
 use super::widgets::status_bar::render_status_bar;
+use crate::VALID_THEMES;
 use crate::error::Result;
 use crate::ui::popups;
 
@@ -119,7 +120,11 @@ fn ui(f: &mut Frame, app: &mut App) {
         }
         AppMode::ThemeSelector => {
             let area = app.script_panel_area;
-            let popup_area = centered_rect(50, 40, area);
+            let popup_height =
+                std::cmp::min(VALID_THEMES.len() as u16 + 5, area.height.saturating_sub(2));
+            let percent_y = (popup_height * 100).checked_div(area.height).unwrap_or(100);
+
+            let popup_area = centered_rect(50, percent_y, area);
             popups::theme_selector::render_theme_selector_popup(f, app, popup_area);
         }
         AppMode::Normal => {}

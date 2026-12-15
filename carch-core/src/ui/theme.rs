@@ -83,4 +83,89 @@ impl Theme {
             error:      Color::Rgb(235, 111, 146),
         }
     }
+
+    pub fn everforest() -> Self {
+        Self {
+            name:       "Everforest".to_string(),
+            background: Color::Rgb(45, 53, 59),
+            foreground: Color::Rgb(211, 198, 170),
+            primary:    Color::Rgb(167, 192, 128),
+            secondary:  Color::Rgb(127, 187, 179),
+            accent:     Color::Rgb(214, 153, 182),
+            success:    Color::Rgb(167, 192, 128),
+            warning:    Color::Rgb(230, 152, 117),
+            error:      Color::Rgb(230, 126, 128),
+        }
+    }
+
+    pub fn light() -> Self {
+        Self {
+            name:       "Light".to_string(),
+            background: Color::Rgb(246, 246, 244),
+            foreground: Color::Rgb(27, 27, 31),
+            primary:    Color::Rgb(63, 91, 158),
+            secondary:  Color::Rgb(94, 110, 126),
+            accent:     Color::Rgb(124, 82, 144),
+            success:    Color::Rgb(46, 125, 79),
+            warning:    Color::Rgb(138, 90, 0),
+            error:      Color::Rgb(179, 38, 30),
+        }
+    }
+
+    pub fn plain_dark() -> Self {
+        Self {
+            name:       "Plain dark".to_string(),
+            background: Color::Rgb(0, 0, 0),
+            foreground: Color::Rgb(230, 230, 230),
+            primary:    Color::Rgb(90, 90, 90),
+            secondary:  Color::Rgb(122, 122, 122),
+            accent:     Color::Rgb(200, 200, 200),
+            success:    Color::Rgb(95, 138, 95),
+            warning:    Color::Rgb(176, 138, 64),
+            error:      Color::Rgb(176, 90, 90),
+        }
+    }
+
+    pub fn warm_reading() -> Self {
+        Self {
+            name:       "Warm reading".to_string(),
+            background: Color::Rgb(243, 233, 214),
+            foreground: Color::Rgb(74, 58, 42),
+            primary:    Color::Rgb(156, 90, 50),
+            secondary:  Color::Rgb(131, 112, 90),
+            accent:     Color::Rgb(142, 84, 106),
+            success:    Color::Rgb(91, 122, 74),
+            warning:    Color::Rgb(154, 106, 30),
+            error:      Color::Rgb(176, 74, 58),
+        }
+    }
+
+    pub fn from_name(name: &str) -> Self {
+        match name {
+            "dracula" => Self::dracula(),
+            "everforest" => Self::everforest(),
+            "gruvbox" => Self::gruvbox(),
+            "light" => Self::light(),
+            "nord" => Self::nord(),
+            "plain-dark" => Self::plain_dark(),
+            "rose-pine" => Self::rose_pine(),
+            "warm-reading" => Self::warm_reading(),
+            _ => Self::catppuccin_mocha(),
+        }
+    }
+}
+
+pub fn display_name(name: &str) -> &str {
+    match name {
+        "catppuccin-mocha" => "Catppuccin Mocha",
+        "dracula" => "Dracula",
+        "everforest" => "Everforest",
+        "gruvbox" => "Gruvbox",
+        "light" => "Light",
+        "nord" => "Nord",
+        "plain-dark" => "Plain dark",
+        "rose-pine" => "Rosé Pine",
+        "warm-reading" => "Warm reading",
+        _ => name,
+    }
 }

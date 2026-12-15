@@ -11,7 +11,17 @@ pub mod version;
 
 static EMBEDDED_DIR: Dir = include_dir!("$CARGO_MANIFEST_DIR/src/modules");
 
-pub const VALID_THEMES: &[&str] = &["catppuccin-mocha", "dracula", "gruvbox", "nord", "rose-pine"];
+pub const VALID_THEMES: &[&str] = &[
+    "catppuccin-mocha",
+    "dracula",
+    "everforest",
+    "gruvbox",
+    "light",
+    "nord",
+    "plain-dark",
+    "rose-pine",
+    "warm-reading",
+];
 
 #[must_use]
 pub fn is_valid_theme(theme: &str) -> bool {

@@ -17,13 +17,7 @@ impl App {
     }
 
     pub fn with_distro(options: &UiOptions, distro: String) -> App {
-        let theme = match options.theme.as_str() {
-            "dracula" => Theme::dracula(),
-            "gruvbox" => Theme::gruvbox(),
-            "nord" => Theme::nord(),
-            "rose-pine" => Theme::rose_pine(),
-            _ => Theme::catppuccin_mocha(),
-        };
+        let theme = Theme::from_name(&options.theme);
 
         let mode = if options.is_root {
             AppMode::RootWarning

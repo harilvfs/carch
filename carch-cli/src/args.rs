@@ -76,7 +76,7 @@ pub struct Cli {
         long,
         global = true,
         value_name = "THEME",
-        help = "Set and persist theme (catppuccin-mocha, dracula, gruvbox, nord, rose-pine, or default to reset)"
+        help = "Set and persist theme (catppuccin-mocha, dracula, everforest, gruvbox, light, nord, plain-dark, rose-pine, warm-reading, or default to reset)"
     )]
     pub set_theme: Option<String>,
 }
