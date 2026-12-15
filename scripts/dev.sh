@@ -52,15 +52,20 @@ get_latest_stable_version() {
 }
 
 get_latest_prerelease_version() {
-    tag=$(curl -fsL "https://api.github.com/repos/$REPO/releases" 2> /dev/null |
+    tag=$(curl -fsL "https://api.github.com/repos/$REPO/releases?per_page=100" 2> /dev/null |
         awk '
-            /"prerelease": *true/ { found=1 }
-            found && /"tag_name":/ {
+            /^  \{$/ { tag = ""; prerelease = 0 }
+            /^    "tag_name":/ {
                 tag = $0
                 sub(/.*"tag_name": *"/, "", tag)
                 sub(/".*/, "", tag)
-                print tag
-                exit
+            }
+            /^    "prerelease": *true/ { prerelease = 1 }
+            /^  \}/ {
+                if (prerelease && tag != "") {
+                    print tag
+                    exit
+                }
             }
         ')
     case "$tag" in
