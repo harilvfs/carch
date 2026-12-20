@@ -1,10 +1,33 @@
 [![carch](https://raw.githubusercontent.com/harilvfs/assets/refs/heads/main/carch/carch.jpg)](https://carch.chalisehari.com.np)
 
-## [6.4.0](https://github.com/harilvfs/carch/compare/v6.3.2-dev...v6.4.0) - 2026-12-15
+## [6.4.1](https://github.com/harilvfs/carch/compare/v6.4.0...v6.4.1) - 2026-12-20
 
 
 ### 🚀 Features
 
+
+- [b4e2b02](https://github.com/harilvfs/carch/commit/b4e2b026d4c00bdaa224d6439c039e8f67b63b20)  *(update)* Port robust updater logic from fwclx by @harilvfs
+
+- [fb0c437](https://github.com/harilvfs/carch/commit/fb0c437ad251c37eb73243218305842b44f384ad)  *(uninstall)* Port fwclx uninstall flow by @harilvfs
+
+
+
+### 🐛 Bug Fixes
+
+
+- [8e174b7](https://github.com/harilvfs/carch/commit/8e174b7ad4d0da074b0733f33c809f16b9c63972) Clean cargo metadata and check installed version by @harilvfs
+
+- [2803e31](https://github.com/harilvfs/carch/commit/2803e31279738ac871cdd2983023dbde0fe80e34)  *(ci)* Correct release description by @harilvfs
+
+
+
+## [6.4.0](https://github.com/harilvfs/carch/compare/v6.3.1...v6.4.0) - 2026-12-15
+
+
+### 🚀 Features
+
+
+- [842c888](https://github.com/harilvfs/carch/commit/842c888f7af411c0ce13777f60e2267cfaa44379)  *(distro)* Gate modules by real distro support (#835) by @harilvfs in [#835](https://github.com/harilvfs/carch/pull/835)
 
 - [6e59e9d](https://github.com/harilvfs/carch/commit/6e59e9d7bca8fcfe5135634130a8e9771b0ea5fe)  *(theme)* Add everforest, light, plain-dark and warm-reading by @harilvfs
 
@@ -23,16 +46,6 @@
 - [b228a1e](https://github.com/harilvfs/carch/commit/b228a1e56f31339226c73e6d5f062661a2f24a9c)  *(deps)* Bump env_logger from 0.11.12 to 0.11.13 (#837) by @dependabot[bot] in [#837](https://github.com/harilvfs/carch/pull/837)
 
 - [ad4803d](https://github.com/harilvfs/carch/commit/ad4803d11245966a88f6144a4fbaef7e0e04548b)  *(deps)* Bump taiki-e/install-action from 2.90.14 to 2.91.0 (#836) by @dependabot[bot] in [#836](https://github.com/harilvfs/carch/pull/836)
-
-
-
-## [6.3.2-dev](https://github.com/harilvfs/carch/compare/v6.3.1...v6.3.2-dev) - 2026-12-14
-
-
-### 🚀 Features
-
-
-- [842c888](https://github.com/harilvfs/carch/commit/842c888f7af411c0ce13777f60e2267cfaa44379)  *(distro)* Gate modules by real distro support (#835) by @harilvfs in [#835](https://github.com/harilvfs/carch/pull/835)
 
 
 
