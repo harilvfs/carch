@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       update_version:
-        description: 'Do you want to update the version in the repository?'
+        description: 'Update the version in Cargo.toml?'
         required: true
         type: boolean
         default: false
