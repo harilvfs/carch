@@ -33,6 +33,7 @@ tempfile = { workspace = true }
 reqwest = { workspace = true, default-features = false, features = ["blocking", "json", "rustls-tls"] }
 serde_json = { workspace = true }
 toml = { workspace = true }
+sha2 = { workspace = true }
 
 [[bin]]
 name = "carch"

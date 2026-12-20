@@ -8,6 +8,8 @@ pub enum CarchError {
     Reqwest(#[from] reqwest::Error),
     #[error("Command failed: {0}")]
     Command(String),
+    #[error("{0}")]
+    Update(String),
     #[error("Home directory not found")]
     HomeDirNotFound,
     #[error("Failed to create temp directory: {0}")]
