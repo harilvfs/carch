@@ -4,12 +4,11 @@ use std::fs;
 use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
 use std::time::Duration;
 
 use carch_core::error::{CarchError, Result};
 use carch_core::version;
-use log::info;
 use sha2::{Digest, Sha256};
 
 const REPO: &str = "harilvfs/carch";
@@ -376,106 +375,185 @@ pub fn update() -> Result<()> {
     Ok(())
 }
 
-fn get_install_method_for_uninstall() -> Result<InstallMethod> {
-    print!("Installed via (c)argo or (i)nstall script? ");
-    io::stdout().flush()?;
-    let mut choice = String::new();
-    io::stdin().read_line(&mut choice)?;
-    match choice.trim().to_lowercase().as_str() {
-        "c" | "cargo" => Ok(InstallMethod::Cargo),
-        "i" | "install script" => Ok(InstallMethod::InstallScript),
-        _ => Err(CarchError::Command("Invalid choice. Please run the command again.".into())),
+struct Removal {
+    label: &'static str,
+    path:  PathBuf,
+}
+
+fn termux_prefix() -> PathBuf {
+    std::env::var_os("PREFIX")
+        .filter(|value| !value.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/data/data/com.termux/files/usr"))
+}
+
+fn data_dir() -> PathBuf {
+    if let Some(value) = std::env::var_os("XDG_DATA_HOME").filter(|value| !value.is_empty()) {
+        let path = PathBuf::from(value);
+        if path.is_absolute() {
+            return path;
+        }
+    }
+    home_dir().unwrap_or_else(|| PathBuf::from("/")).join(".local/share")
+}
+
+fn xdg_config_dir() -> Option<PathBuf> {
+    std::env::var_os("XDG_CONFIG_HOME")
+        .filter(|value| !value.is_empty())
+        .map(PathBuf::from)
+        .filter(|path| path.is_absolute())
+}
+
+fn config_dirs() -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    if let Some(home) = home_dir() {
+        dirs.push(home.join(".config/carch"));
+    }
+    if let Some(config) = xdg_config_dir() {
+        let dir = config.join("carch");
+        if !dirs.contains(&dir) {
+            dirs.push(dir);
+        }
+    }
+    dirs
+}
+
+fn share_dirs() -> Vec<PathBuf> {
+    if is_termux() {
+        return vec![termux_prefix().join("share")];
+    }
+    let mut dirs = vec![PathBuf::from("/usr/share")];
+    let data = data_dir();
+    if !dirs.contains(&data) {
+        dirs.push(data);
+    }
+    dirs
+}
+
+fn binary_candidates() -> Vec<PathBuf> {
+    let mut paths = Vec::new();
+    if is_termux() {
+        paths.push(termux_prefix().join("bin/carch"));
+    } else {
+        paths.push(PathBuf::from("/usr/local/bin/carch"));
+    }
+    if let Some(cargo) = cargo_home() {
+        paths.push(cargo.join("bin/carch"));
+    }
+    if let Some(home) = home_dir() {
+        paths.push(home.join(".local/bin/carch"));
+    }
+    paths
+}
+
+fn add_existing(entries: &mut Vec<Removal>, label: &'static str, path: PathBuf) {
+    if fs::symlink_metadata(&path).is_ok() && !entries.iter().any(|entry| entry.path == path) {
+        entries.push(Removal { label, path });
     }
 }
 
-fn command_exists(command: &str) -> bool {
-    Command::new("sh")
-        .arg("-c")
-        .arg(format!("command -v {command}"))
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .status()
-        .is_ok_and(|s| s.success())
+fn uninstall_entries(keep_config: bool) -> Vec<Removal> {
+    let mut entries = Vec::new();
+
+    for path in binary_candidates() {
+        add_existing(&mut entries, "binary", path);
+    }
+    for share in share_dirs() {
+        add_existing(
+            &mut entries,
+            "bash completions",
+            share.join("bash-completion/completions/carch"),
+        );
+        add_existing(&mut entries, "zsh completions", share.join("zsh/site-functions/_carch"));
+        add_existing(
+            &mut entries,
+            "fish completions",
+            share.join("fish/vendor_completions.d/carch.fish"),
+        );
+        add_existing(&mut entries, "desktop entry", share.join("applications/carch.desktop"));
+        add_existing(&mut entries, "man page", share.join("man/man1/carch.1"));
+    }
+    if !keep_config {
+        for dir in config_dirs() {
+            add_existing(&mut entries, "config directory", dir);
+        }
+    }
+
+    entries
 }
 
-pub fn uninstall() -> Result<()> {
-    if !command_exists("carch") {
-        println!("Carch is not installed.");
+fn remove_with_privilege(path: &Path, is_dir: bool) -> Result<()> {
+    let mut command = privilege_command("rm").ok_or_else(|| {
+        CarchError::Command("permission denied and no sudo or doas is available".into())
+    })?;
+    command.arg(if is_dir { "-rf" } else { "-f" }).arg(path);
+    let status = command
+        .status()
+        .map_err(|error| CarchError::Command(format!("failed to run rm: {error}")))?;
+    if !status.success() {
+        return Err(CarchError::Command(format!("failed to remove {} ({status})", path.display())));
+    }
+    Ok(())
+}
+
+fn remove_entry(path: &Path) -> Result<()> {
+    let meta = match fs::symlink_metadata(path) {
+        Ok(meta) => meta,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => {
+            return Err(CarchError::Command(format!(
+                "failed to inspect {}: {error}",
+                path.display()
+            )));
+        }
+    };
+    let is_dir = meta.is_dir();
+    let result = if is_dir { fs::remove_dir_all(path) } else { fs::remove_file(path) };
+    match result {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == io::ErrorKind::PermissionDenied => {
+            remove_with_privilege(path, is_dir)
+        }
+        Err(error) => {
+            Err(CarchError::Command(format!("failed to remove {}: {error}", path.display())))
+        }
+    }
+}
+
+pub fn uninstall(dry_run: bool, yes: bool, keep_config: bool) -> Result<()> {
+    let entries = uninstall_entries(keep_config);
+    if entries.is_empty() {
+        println!("no installed carch files found in known locations");
         return Ok(());
     }
 
-    info!("Starting uninstall...");
+    if dry_run {
+        println!("dry run: no files removed");
+    }
+    for entry in &entries {
+        let verb = if dry_run { "would remove" } else { "will remove" };
+        println!("{verb} {}: {}", entry.label, entry.path.display());
+    }
+    if dry_run {
+        return Ok(());
+    }
 
-    match get_install_method_for_uninstall()? {
-        InstallMethod::Cargo | InstallMethod::CargoBinstall => {
-            run_command(Command::new("cargo").arg("uninstall").arg("carch-cli"))?;
-        }
-        InstallMethod::InstallScript => {
-            println!("Removing carch...");
-
-            let is_termux = std::env::var("TERMUX_VERSION").is_ok()
-                || Path::new("/data/data/com.termux").exists();
-            let is_root = std::env::var("EUID").is_ok_and(|v| v == "0");
-
-            let binary_paths: Vec<String> = if is_termux {
-                let prefix =
-                    std::env::var("PREFIX").unwrap_or("/data/data/com.termux/files/usr".into());
-                vec![
-                    format!("{prefix}/bin/carch"),
-                    format!("{prefix}/share/bash-completion/completions/carch"),
-                    format!("{prefix}/share/zsh/site-functions/_carch"),
-                    format!("{prefix}/share/fish/vendor_completions.d/carch.fish"),
-                    format!("{prefix}/share/man/man1/carch.1"),
-                ]
-            } else if let Ok(home) = std::env::var("HOME") {
-                if is_root {
-                    vec![
-                        "/usr/local/bin/carch".into(),
-                        "/usr/share/bash-completion/completions/carch".into(),
-                        "/usr/share/zsh/site-functions/_carch".into(),
-                        "/usr/share/fish/vendor_completions.d/carch.fish".into(),
-                        "/usr/share/man/man1/carch.1".into(),
-                        "/usr/share/applications/carch.desktop".into(),
-                    ]
-                } else {
-                    let data = format!("{home}/.local/share");
-                    vec![
-                        "/usr/local/bin/carch".into(),
-                        format!("{data}/bash-completion/completions/carch"),
-                        format!("{data}/zsh/site-functions/_carch"),
-                        format!("{data}/fish/vendor_completions.d/carch.fish"),
-                        format!("{data}/man/man1/carch.1"),
-                        format!("{data}/applications/carch.desktop"),
-                    ]
-                }
-            } else {
-                vec![]
-            };
-
-            for path in &binary_paths {
-                if Path::new(path).exists() {
-                    if is_termux || is_root {
-                        run_command(Command::new("rm").arg("-f").arg(path))?;
-                    } else {
-                        run_command(Command::new("sudo").arg("rm").arg("-f").arg(path))?;
-                    }
-                    println!("  Removed {path}");
-                }
-            }
-
-            if let Ok(home) = std::env::var("HOME") {
-                let config_dir = Path::new(&home).join(".config/carch");
-                if config_dir.exists() {
-                    fs::remove_dir_all(&config_dir)?;
-                    println!("  Removed {config_dir:?}");
-                }
-            }
-
-            println!("carch has been removed.");
+    if !yes {
+        print!("Type 'yes' to uninstall carch: ");
+        io::stdout().flush()?;
+        let mut answer = String::new();
+        io::stdin().read_line(&mut answer)?;
+        if answer.trim() != "yes" {
+            println!("aborted");
+            return Ok(());
         }
     }
 
-    println!("Uninstallation done.");
+    for entry in &entries {
+        remove_entry(&entry.path)?;
+        println!("removed {}: {}", entry.label, entry.path.display());
+    }
+    println!("carch uninstalled");
     Ok(())
 }
 
@@ -517,6 +595,22 @@ mod tests {
         assert_eq!(parse_version_output("v6.2.0\n").as_deref(), Some("6.2.0"));
         assert_eq!(parse_version_output("carch v6.2.0\n").as_deref(), Some("6.2.0"));
         assert_eq!(parse_version_output(""), None);
+    }
+
+    #[test]
+    fn removes_files_and_directories() {
+        let base =
+            std::env::temp_dir().join(format!("carch-uninstall-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(base.join("nested")).unwrap();
+        fs::write(base.join("file"), b"x").unwrap();
+        fs::write(base.join("nested/file"), b"y").unwrap();
+
+        remove_entry(&base.join("file")).unwrap();
+        assert!(!base.join("file").exists());
+        remove_entry(&base).unwrap();
+        assert!(!base.exists());
+        remove_entry(&base).unwrap();
     }
 
     #[test]

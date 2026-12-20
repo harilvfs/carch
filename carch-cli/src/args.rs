@@ -93,7 +93,17 @@ pub enum Commands {
     #[command(about = "Update the application")]
     Update,
     #[command(about = "Uninstall the application")]
-    Uninstall,
+    Uninstall {
+        /// preview what would be removed without deleting files
+        #[arg(long)]
+        dry_run:     bool,
+        /// skip the confirmation prompt
+        #[arg(long, short = 'y')]
+        yes:         bool,
+        /// keep the carch config directory
+        #[arg(long)]
+        keep_config: bool,
+    },
     #[command(about = "Generate shell completions (bash, zsh, fish)")]
     Completions {
         #[arg(value_enum, help = "Shell to generate completions for")]
@@ -150,9 +160,9 @@ pub fn parse_args() -> Result<()> {
             info!("Running update process");
             commands::update()
         }
-        Some(Commands::Uninstall) => {
+        Some(Commands::Uninstall { dry_run, yes, keep_config }) => {
             info!("Running uninstall process");
-            commands::uninstall()
+            commands::uninstall(dry_run, yes, keep_config)
         }
         Some(Commands::Completions { shell }) => {
             let mut cmd = Cli::command();
