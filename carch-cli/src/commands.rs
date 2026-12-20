@@ -303,20 +303,18 @@ fn parse_version_output(output: &str) -> Option<String> {
     (!version.is_empty()).then(|| version.to_string())
 }
 
-fn installed_version(binary: &str) -> String {
+fn installed_version(binary: &str) -> Option<String> {
     let running = env!("CARGO_PKG_VERSION");
-    let Some(candidate) = std::env::var_os("PATH").and_then(|paths| {
+    let candidate = std::env::var_os("PATH").and_then(|paths| {
         std::env::split_paths(&paths).map(|dir| dir.join(binary)).find(|path| path.is_file())
-    }) else {
-        return running.to_string();
-    };
+    })?;
     let same_exe = candidate
         .canonicalize()
         .ok()
         .zip(std::env::current_exe().ok().and_then(|exe| exe.canonicalize().ok()))
         .is_some_and(|(candidate, current)| candidate == current);
     if same_exe {
-        return running.to_string();
+        return Some(running.to_string());
     }
     Command::new(&candidate)
         .arg("--version")
@@ -324,16 +322,21 @@ fn installed_version(binary: &str) -> String {
         .ok()
         .filter(|output| output.status.success())
         .and_then(|output| parse_version_output(&String::from_utf8_lossy(&output.stdout)))
-        .unwrap_or_else(|| running.to_string())
 }
 
 pub fn check_for_updates() -> Result<()> {
     println!("Checking for updates...");
-
-    let current_version = installed_version("carch");
     let tag = version::latest_tag()
         .map_err(|error| update_error(format!("failed to check for updates: {error}")))?;
     let latest_version = tag.trim_start_matches('v');
+
+    let Some(current_version) = installed_version("carch") else {
+        println!("Current version: not installed");
+        println!("Latest version: {latest_version}");
+        println!("\ncarch is not installed.");
+        return Ok(());
+    };
+
     println!("Current version: {current_version}");
     println!("Latest version: {latest_version}");
 
@@ -520,9 +523,132 @@ fn remove_entry(path: &Path) -> Result<()> {
     }
 }
 
+fn package_matches_key(package: &str, key: &str) -> bool {
+    key.split_whitespace().next() == Some(package)
+}
+
+fn prune_crates_toml(contents: &str, package: &str) -> Result<Option<String>> {
+    let mut table: toml::Table = contents.parse().map_err(|error| {
+        CarchError::Command(format!("failed to parse Cargo install metadata: {error}"))
+    })?;
+    let Some(v1) = table.get_mut("v1").and_then(toml::Value::as_table_mut) else {
+        return Ok(None);
+    };
+    let before = v1.len();
+    v1.retain(|key, _| !package_matches_key(package, key));
+    if v1.len() == before {
+        return Ok(None);
+    }
+    let mut rendered = toml::to_string(&table).map_err(|error| {
+        CarchError::Command(format!("failed to serialize Cargo install metadata: {error}"))
+    })?;
+    if !contents.ends_with('\n') {
+        rendered = rendered.trim_end_matches('\n').to_string();
+    }
+    Ok(Some(rendered))
+}
+
+fn prune_crates2_json(contents: &str, package: &str) -> Result<Option<String>> {
+    let mut value: serde_json::Value = serde_json::from_str(contents).map_err(|error| {
+        CarchError::Command(format!("failed to parse Cargo install metadata: {error}"))
+    })?;
+    let Some(installs) = value.get_mut("installs").and_then(serde_json::Value::as_object_mut)
+    else {
+        return Ok(None);
+    };
+    let before = installs.len();
+    installs.retain(|key, _| !package_matches_key(package, key));
+    if installs.len() == before {
+        return Ok(None);
+    }
+    let mut rendered = serde_json::to_string(&value).map_err(|error| {
+        CarchError::Command(format!("failed to serialize Cargo install metadata: {error}"))
+    })?;
+    if contents.ends_with('\n') {
+        rendered.push('\n');
+    }
+    Ok(Some(rendered))
+}
+
+fn push_metadata_update(
+    updates: &mut Vec<(PathBuf, String)>,
+    path: PathBuf,
+    package: &str,
+    prune: fn(&str, &str) -> Result<Option<String>>,
+) -> Result<()> {
+    let contents = match fs::read_to_string(&path) {
+        Ok(contents) => contents,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => {
+            return Err(CarchError::Command(format!("failed to read {}: {error}", path.display())));
+        }
+    };
+    if let Some(updated) = prune(&contents, package).map_err(|error| {
+        CarchError::Command(format!("failed to parse {}: {error}", path.display()))
+    })? {
+        updates.push((path, updated));
+    }
+    Ok(())
+}
+
+fn cargo_metadata_updates(package: &str) -> Result<Vec<(PathBuf, String)>> {
+    let Some(cargo_home) = cargo_home() else {
+        return Ok(Vec::new());
+    };
+    let mut updates = Vec::new();
+    push_metadata_update(
+        &mut updates,
+        cargo_home.join(".crates.toml"),
+        package,
+        prune_crates_toml,
+    )?;
+    push_metadata_update(
+        &mut updates,
+        cargo_home.join(".crates2.json"),
+        package,
+        prune_crates2_json,
+    )?;
+    Ok(updates)
+}
+
+fn write_metadata(path: &Path, contents: &str) -> Result<()> {
+    match fs::write(path, contents) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == io::ErrorKind::PermissionDenied => {
+            let temp =
+                std::env::temp_dir().join(format!(".cargo-metadata-{}.tmp", std::process::id()));
+            fs::write(&temp, contents).map_err(|error| {
+                CarchError::Command(format!("failed to write {}: {error}", temp.display()))
+            })?;
+            let result = (|| -> Result<()> {
+                let mut command = privilege_command("cp").ok_or_else(|| {
+                    CarchError::Command("permission denied and no sudo or doas is available".into())
+                })?;
+                command.arg(&temp).arg(path);
+                let status = command
+                    .status()
+                    .map_err(|error| CarchError::Command(format!("failed to run cp: {error}")))?;
+                if !status.success() {
+                    return Err(CarchError::Command(format!(
+                        "failed to update {} ({status})",
+                        path.display()
+                    )));
+                }
+                Ok(())
+            })();
+            let _ = fs::remove_file(&temp);
+            result
+        }
+        Err(error) => {
+            Err(CarchError::Command(format!("failed to write {}: {error}", path.display())))
+        }
+    }
+}
+
 pub fn uninstall(dry_run: bool, yes: bool, keep_config: bool) -> Result<()> {
     let entries = uninstall_entries(keep_config);
-    if entries.is_empty() {
+    let metadata_updates = cargo_metadata_updates(PACKAGE)?;
+    if entries.is_empty() && metadata_updates.is_empty() {
         println!("no installed carch files found in known locations");
         return Ok(());
     }
@@ -533,6 +659,10 @@ pub fn uninstall(dry_run: bool, yes: bool, keep_config: bool) -> Result<()> {
     for entry in &entries {
         let verb = if dry_run { "would remove" } else { "will remove" };
         println!("{verb} {}: {}", entry.label, entry.path.display());
+    }
+    for (path, _) in &metadata_updates {
+        let verb = if dry_run { "would clean" } else { "will clean" };
+        println!("{verb} cargo metadata: {}", path.display());
     }
     if dry_run {
         return Ok(());
@@ -552,6 +682,10 @@ pub fn uninstall(dry_run: bool, yes: bool, keep_config: bool) -> Result<()> {
     for entry in &entries {
         remove_entry(&entry.path)?;
         println!("removed {}: {}", entry.label, entry.path.display());
+    }
+    for (path, contents) in &metadata_updates {
+        write_metadata(path, contents)?;
+        println!("cleaned cargo metadata: {}", path.display());
     }
     println!("carch uninstalled");
     Ok(())
@@ -611,6 +745,48 @@ mod tests {
         remove_entry(&base).unwrap();
         assert!(!base.exists());
         remove_entry(&base).unwrap();
+    }
+
+    #[test]
+    fn prunes_cargo_install_metadata() {
+        let toml = concat!(
+            "[v1]\n",
+            "\"carch-cli 6.4.0 (registry+https://github.com/rust-lang/crates.io-index)\" = [\"carch\"]\n",
+            "\"other 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)\" = [\"other\"]\n",
+        );
+        let updated = prune_crates_toml(toml, "carch-cli").unwrap().unwrap();
+        assert!(!updated.contains("carch-cli 6.4.0"));
+        assert!(updated.contains("other 0.1.0"));
+        assert!(prune_crates_toml(&updated, "carch-cli").unwrap().is_none());
+
+        let json = concat!(
+            "{\"installs\":{",
+            "\"carch-cli 6.4.0 (registry+https://github.com/rust-lang/crates.io-index)\":{\"bins\":[\"carch\"]},",
+            "\"other 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)\":{\"bins\":[\"other\"]}",
+            "}}",
+        );
+        let updated = prune_crates2_json(json, "carch-cli").unwrap().unwrap();
+        let value: serde_json::Value = serde_json::from_str(&updated).unwrap();
+        let installs = value["installs"].as_object().unwrap();
+        assert_eq!(installs.len(), 1);
+        assert!(
+            installs.contains_key(
+                "other 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)"
+            )
+        );
+        assert!(prune_crates2_json(&updated, "carch-cli").unwrap().is_none());
+    }
+
+    #[test]
+    fn only_matches_exact_cargo_package_names() {
+        assert!(package_matches_key(
+            "carch-cli",
+            "carch-cli 6.4.0 (registry+https://github.com/rust-lang/crates.io-index)"
+        ));
+        assert!(!package_matches_key(
+            "carch",
+            "carch-cli 6.4.0 (registry+https://github.com/rust-lang/crates.io-index)"
+        ));
     }
 
     #[test]
